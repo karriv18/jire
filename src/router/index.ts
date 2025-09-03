@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
-import Login from "@/Pages/Login.vue";
+import Login from "@/Pages/LoginPage.vue";
 import SignUp from "@/Pages/SignUp.vue";
 import TaskPage from "@/Pages/TaskPage.vue";
 

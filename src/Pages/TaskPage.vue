@@ -1,28 +1,17 @@
 <script setup>
-// import axios from 'axios'
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import SideBar from '../components/SideBar.vue';
+import { useAuthStore } from '@/stores/auth';
+import api from '@/plugins/api';
+import router from '@/router';
 
-const items = ref([
-    {
-        id: 0,
-        title: 'Item A',
-        list: 1,
-        status: 'done'
-    },
-    {
-        id: 1,
-        title: 'Item B',
-        list: 1,
-        status: 'in_progress'
-    },
-    {
-        id: 2,
-        title: 'Item C',
-        list: 2,
-        status: 'todo'
-    },
-]);
+onMounted(() => {
+    fetchData();
+    isValidToken();
+})
+
+let items = ref([]);
+const authStore = useAuthStore();
 
 const listToDo = computed(() =>
     items.value.filter((item) => item.status === 'todo')
@@ -43,66 +32,31 @@ const startDrag = (evt, item) => {
 }
 
 const onDrop = (evt, list) => {
-    const itemID = evt.dataTransfer.getData('itemID'); 
+    const itemID = evt.dataTransfer.getData('itemID');
     const item = items.value.find((item) => item.id == itemID);
     item.status = list;
 }
-// export default {
-//     name: 'TaskPage',
-//     components: {
-//         SideBar
-//     },
-//     props: {},
-//     mounted() {
-//         // this.fetchData();
-//     },
-//     computed: {
-//         listToDo() {
-//             return this.items.filter((item) => item.status === 'todo')
-//         },
-//         listInProgress() {
-//             return this.items.filter((item) => item.status === 'in_progress')
-//         },
-//         listDone() {
-//             return this.items.filter((item) => item.status === 'done')
-//         },
-//     },
-//     methods: {
-//         startDrag(evt, item) {
-//             evt.dataTransfer.dropEffect = 'move'
-//             evt.dataTransfer.effectAllowed = 'move'
-//             evt.dataTransfer.setData('itemID', item.id)
-//         },
-//         onDrop(evt, list) {
-//             const itemID = evt.dataTransfer.getData('itemID')
-//             const item = this.items.find((item) => item.id == itemID)
-//             item.status = list
-//         },
-//         // fetchData() {
-//         //     const apiUrl = "http://localhost:5000/api/task";
-//         //     axios.get(apiUrl)
-//         //         .then(response => {
-//         //             let res = response.data.data;
-//         //             console.log(res)
-//         //             this.items = res.map((task, index) => ({
-//         //                 id: task.id,
-//         //                 title: task.description,
-//         //                 list: index + 1,
-//         //                 status: task.status
-//         //             }))
-//         //         })
-//         //         .catch(error => {
-//         //             this.error = "Error fetching data: " + error.message;
-//         //             console.error("Error fetching data: " + error);
-//         //         })
-//         // }
-//     },
-//     data() {
-//         return {
-//             items: []
-//         }
-//     },
-// }
+
+const isValidToken = () => { 
+    const token = authStore.token || localStorage.getItem("token");
+    if (!token) router.push("/");
+}
+const fetchData = async () => {
+    api.get('/tasks')
+        .then(response => {
+            let res = response.data;
+            items.value = res.map((task) => ({
+                id: task.id,
+                name: task.name,
+                description: task.description,
+                status: task.status
+            }));
+        })
+        .catch(error => {
+            error = "Error fetching data: " + error.message;
+            console.log("Error fetch data: " + error);
+        })
+}
 
 </script>
 <template>
@@ -113,21 +67,30 @@ const onDrop = (evt, list) => {
                 <h1 class="header">To do</h1>
                 <div class="drag-el" v-for="item in listToDo" :key="item.id" draggable="true"
                     @dragstart="startDrag($event, item)">
-                    {{ item.title }}
+                    <div class="description">
+                        <p>{{ item.name }}</p>
+                        <h6>{{ item.description }}</h6>
+                    </div>
                 </div>
             </div>
             <div class="drop-zone" @drop="onDrop($event, 'in_progress')" @dragover.prevent @dragenter.prevent>
                 <h1 class="header">In Progress</h1>
                 <div class="drag-el" v-for="item in listInProgress" :key="item.id" draggable="true"
                     @dragstart="startDrag($event, item)">
-                    {{ item.title }}
+                    <div class="description">
+                        <p>{{ item.name }}</p>
+                        <h6>{{ item.description }}</h6>
+                    </div>
                 </div>
             </div>
             <div class="drop-zone" @drop="onDrop($event, 'done')" @dragover.prevent @dragenter.prevent>
                 <h1 class="header">Done</h1>
                 <div class="drag-el" v-for="item in listDone" :key="item.id" draggable="true"
                     @dragstart="startDrag($event, item)">
-                    {{ item.title }}
+                    <div class="description">
+                        <p>{{ item.name }}</p>
+                        <h6>{{ item.description }}</h6>
+                    </div>
                 </div>
             </div>
         </div>

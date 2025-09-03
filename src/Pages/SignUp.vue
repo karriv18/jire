@@ -6,7 +6,7 @@
             </div>
             <div data-mdb-input-init class="d-flex flex-column align-items-start mb-4">
                 <label for="name">Name</label>
-                <input @blur="validateEmail" type="text" id="name" class="form-control" placeholder="ex: John"
+                <input type="text" id="name" class="form-control" placeholder="ex: John"
                     v-model="name" />
                 <label for="email">Email address</label>
                 <input type="email" id="email" class="form-control" placeholder="ex: john@example.com"
@@ -20,59 +20,50 @@
                     <p>Already have an account? <a href="/login">Sign In</a></p>
                 </div>
             </div>
-            <!-- Submit button -->
             <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block mb-4"
                 @click="createAnAccount">Sign Up</button>
         </form>
     </div>
 </template>
-<script>
+<script setup>
 import { ref, reactive } from 'vue';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
 
-export default {
-    name: 'SignUpPage',
-    setup() {
-        const name = ref("");
-        const email = ref("");
-        const password = ref("");
-        const router = useRouter();
-        const errors = reactive({});
+const name = ref("");
+const email = ref("");
+const password = ref("");
+const router = useRouter();
+const errors = reactive({});
 
-        const validateEmail = () => {
-            if (!email.value) {
-                console.log(email.value)
-                errors.email = 'Email is required.';
-            }
-            return errors.email;
-        }
-
-        const createAnAccount = async () => {
-            try {
-                if (validateEmail() != null || validateEmail() == "") {
-                    return;
-                }
-                const apiUrl = "http://localhost:5000/api/users/sign-up";
-
-                const { data } = await axios.post(apiUrl, {
-                    name: name.value,
-                    email: email.value,
-                    password: password.value,
-                });
-
-                if (data != null) {
-                    console.log(data);
-                    router.push('/login');
-                }
-            }
-            catch (e) {
-                console.error(e);
-            }
-        }
-
-        return { name, email, password, createAnAccount }
+const validateEmail = () => {
+    if (!email.value) {
+        console.log(email.value)
+        errors.email = 'Email is required.';
     }
+    return errors.email;
+}
+
+const createAnAccount = async () => {
+    try {
+        if (validateEmail() != null || validateEmail() == "") {
+            return;
+        }
+        const apiUrl = "http://127.0.0.1:5000/api/auth/signup";
+
+        const { data } = await axios.post(apiUrl, {
+            name: name.value,
+            email: email.value,
+            password: password.value,
+        });
+        console.log(data.name)
+        
+        router.push('/login');
+    }
+    catch (e) {
+        console.error(e);
+    }
+
 }
 </script>
 <style></style>
