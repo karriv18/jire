@@ -43,7 +43,6 @@
     </div>
   </aside>
 </template>
-
 <script setup>
 import router from '@/router';
 import { useAuthStore } from '@/stores/auth';

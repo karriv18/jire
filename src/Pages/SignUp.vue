@@ -26,34 +26,24 @@
     </div>
 </template>
 <script setup>
-import { ref, reactive } from 'vue';
+import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
 
 const name = ref("");
 const email = ref("");
+const position = "admin";
 const password = ref("");
 const router = useRouter();
-const errors = reactive({});
-
-const validateEmail = () => {
-    if (!email.value) {
-        console.log(email.value)
-        errors.email = 'Email is required.';
-    }
-    return errors.email;
-}
 
 const createAnAccount = async () => {
     try {
-        if (validateEmail() != null || validateEmail() == "") {
-            return;
-        }
         const apiUrl = "http://127.0.0.1:5000/api/auth/signup";
 
         const { data } = await axios.post(apiUrl, {
             name: name.value,
             email: email.value,
+            position,
             password: password.value,
         });
         console.log(data.name)

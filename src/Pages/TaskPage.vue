@@ -13,6 +13,7 @@ onMounted(() => {
 let items = ref([]);
 const authStore = useAuthStore();
 
+
 const listToDo = computed(() =>
     items.value.filter((item) => item.status === 'todo')
 )
@@ -35,16 +36,30 @@ const onDrop = (evt, list) => {
     const itemID = evt.dataTransfer.getData('itemID');
     const item = items.value.find((item) => item.id == itemID);
     item.status = list;
+    console.log(item.id, item.status)
+
+    api.post("/tasks/updateStatus", { 
+        id: item.id, 
+        status: item.status,
+    })
+    .then(response => { 
+        console.log(response);
+    })
+    .catch(error => { 
+        console.loge(error)
+    })
 }
 
 const isValidToken = () => { 
     const token = authStore.token || localStorage.getItem("token");
     if (!token) router.push("/");
 }
+
 const fetchData = async () => {
-    api.get('/tasks')
+    console.log(authStore.user)
+    api.get(`/tasks/getTaskAllByEmployeeId/${4}`)
         .then(response => {
-            let res = response.data;
+            let res = response.data.tasks;
             items.value = res.map((task) => ({
                 id: task.id,
                 name: task.name,
