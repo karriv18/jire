@@ -78,7 +78,7 @@ const fetchData = async () => {
     <div class="d-flex flex-row">
         <SideBar />
         <div class="d-flex flex-row gap-2 align-items-start justify-content-start h-100">
-            <div class="drop-zone" @drop="onDrop($event, 'todo')" @dragover.prevent @dragenter.prevent>
+            <div class="drop-zone d-flex flex-column " @drop="onDrop($event, 'todo')" @dragover.prevent @dragenter.prevent>
                 <h1 class="header">To do</h1>
                 <div class="drag-el" v-for="item in listToDo" :key="item.id" draggable="true"
                     @dragstart="startDrag($event, item)">
@@ -86,6 +86,9 @@ const fetchData = async () => {
                         <p>{{ item.name }}</p>
                         <h6>{{ item.description }}</h6>
                     </div>
+                </div>
+                <div class="flex-1 container">
+                    <button class="border-0">+ Add Task</button>
                 </div>
             </div>
             <div class="drop-zone" @drop="onDrop($event, 'in_progress')" @dragover.prevent @dragenter.prevent>

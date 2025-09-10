@@ -5,11 +5,17 @@
                 <h2 class="fw-bold">Log In</h2>
             </div>
             <div data-mdb-input-init class="d-flex flex-column align-items-start mb-4">
+                
                 <label for="email">Email</label>
                 <input type="email" id="email" class="form-control" placeholder="ex: john@example.com"
-                    v-model="email" />
-                <label for="password">Password</label>
-                <input type="password" id="password" class="form-control" placeholder="******" v-model="password" />
+                    v-model="email" @blur="$v.email.$touch()" />
+                <span v-if="$v.email.$error" class="text-danger">Email is required</span>
+
+                <label for="password" class="mt-2">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="******" 
+                    v-model="password" @blur="$v.password.$touch()"/>
+                <span v-if="$v.password.$error" class="text-danger">Password is required</span>
+
             </div>
 
             <div class="row mb-2">
@@ -25,7 +31,7 @@
             </div>
 
             <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block mb-4"
-                @click="goToDashboard">Sign In</button>
+                @click="submitForm">Sign In</button>
             <div class="text-center">
                 <p>Not a member? <a href="/signup">Register</a></p>
             </div>
@@ -33,8 +39,11 @@
     </div>
 </template>
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
+import { useVuelidate } from '@vuelidate/core';
+import { required } from '@vuelidate/validators';
+
 import axios from 'axios';
 import { useAuthStore } from '@/stores/auth';
 
@@ -43,23 +52,35 @@ const password = ref("");
 const router = useRouter();
 const authStore = useAuthStore();
 
-const goToDashboard = async () => {
+const rules = computed(() => ({ 
+    email: { required }, 
+    password: { required }, 
+}));
+
+const $v = useVuelidate(rules, { email, password })
+
+const submitForm = async () => {
     try {
+        const isValid = await $v.value.$validate(); 
+
+        if (!isValid){ 
+            return;
+        }
+
         const apiUrl = "http://localhost:5000/api/auth/login";
 
         const { data } = await axios.post(apiUrl, {
             email: email.value,
             password: password.value
         });
-
-        if (data.token) {
-            authStore.setUser(data);
-            authStore.setToken(data.token);
-            router.push('/task');
-        }
+        
+        authStore.setUser(data);
+        authStore.setToken(data.token);
+        router.push('/task');
+        return;
     }
     catch (e) {
-        console.error(e)
+        console.log(e)
     }
 
 }
