@@ -36,28 +36,26 @@ const onDrop = (evt, list) => {
     const itemID = evt.dataTransfer.getData('itemID');
     const item = items.value.find((item) => item.id == itemID);
     item.status = list;
-    console.log(item.id, item.status)
 
-    api.post("/tasks/updateStatus", { 
-        id: item.id, 
+    api.post("/tasks/updateStatus", {
+        id: item.id,
         status: item.status,
     })
-    .then(response => { 
-        console.log(response);
-    })
-    .catch(error => { 
-        console.loge(error)
-    })
+        .then(response => {
+            console.log(response);
+        })
+        .catch(error => {
+            console.error(error)
+        })
 }
 
-const isValidToken = () => { 
+const isValidToken = () => {
     const token = authStore.token || localStorage.getItem("token");
     if (!token) router.push("/");
 }
 
 const fetchData = async () => {
-    console.log(authStore.user)
-    api.get(`/tasks/getTaskAllByEmployeeId/${4}`)
+    api.get(`/tasks/getTaskAllByEmployeeId/${authStore.user.id}`)
         .then(response => {
             let res = response.data.tasks;
             items.value = res.map((task) => ({
@@ -78,7 +76,8 @@ const fetchData = async () => {
     <div class="d-flex flex-row">
         <SideBar />
         <div class="d-flex flex-row gap-2 align-items-start justify-content-start h-100">
-            <div class="drop-zone d-flex flex-column " @drop="onDrop($event, 'todo')" @dragover.prevent @dragenter.prevent>
+            <div class="drop-zone d-flex flex-column " @drop="onDrop($event, 'todo')" @dragover.prevent
+                @dragenter.prevent>
                 <h1 class="header">To do</h1>
                 <div class="drag-el" v-for="item in listToDo" :key="item.id" draggable="true"
                     @dragstart="startDrag($event, item)">
@@ -88,7 +87,7 @@ const fetchData = async () => {
                     </div>
                 </div>
                 <div class="flex-1 container">
-                    <button class="border-0">+ Add Task</button>
+                    <button id="show-modal" @click="showModal = true" class="border-0">+ Add Task</button>
                 </div>
             </div>
             <div class="drop-zone" @drop="onDrop($event, 'in_progress')" @dragover.prevent @dragenter.prevent>

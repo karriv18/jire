@@ -5,15 +5,15 @@
                 <h2 class="fw-bold">Log In</h2>
             </div>
             <div data-mdb-input-init class="d-flex flex-column align-items-start mb-4">
-                
+
                 <label for="email">Email</label>
-                <input type="email" id="email" class="form-control" placeholder="ex: john@example.com"
-                    v-model="email" @blur="$v.email.$touch()" />
+                <input type="email" id="email" class="form-control" placeholder="ex: john@example.com" v-model="email"
+                    @blur="$v.email.$touch()" />
                 <span v-if="$v.email.$error" class="text-danger">Email is required</span>
 
                 <label for="password" class="mt-2">Password</label>
-                <input type="password" id="password" class="form-control" placeholder="******" 
-                    v-model="password" @blur="$v.password.$touch()"/>
+                <input type="password" id="password" class="form-control" placeholder="******" v-model="password"
+                    @blur="$v.password.$touch()" />
                 <span v-if="$v.password.$error" class="text-danger">Password is required</span>
 
             </div>
@@ -52,18 +52,18 @@ const password = ref("");
 const router = useRouter();
 const authStore = useAuthStore();
 
-const rules = computed(() => ({ 
-    email: { required }, 
-    password: { required }, 
+const rules = computed(() => ({
+    email: { required },
+    password: { required },
 }));
 
 const $v = useVuelidate(rules, { email, password })
 
 const submitForm = async () => {
     try {
-        const isValid = await $v.value.$validate(); 
+        const isValid = await $v.value.$validate();
 
-        if (!isValid){ 
+        if (!isValid) {
             return;
         }
 
@@ -73,7 +73,7 @@ const submitForm = async () => {
             email: email.value,
             password: password.value
         });
-        
+
         authStore.setUser(data);
         authStore.setToken(data.token);
         router.push('/task');

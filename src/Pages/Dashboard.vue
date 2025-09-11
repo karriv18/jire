@@ -3,11 +3,6 @@ import SideBar from '@/components/SideBar.vue';
 import NavBar from '@/components/NavBar.vue';
 import DashboardCard from '@/components/DashboardCard.vue';
 
-// import { useAuthStore } from '@/stores';
-
-// const authStore = useAuthStore();
-
-
 </script>
 <template>
     <div class="d-flex flex-row">
