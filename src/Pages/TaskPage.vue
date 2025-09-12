@@ -50,7 +50,7 @@ const onDrop = (evt, list) => {
 }
 
 const isValidToken = () => {
-    const token = authStore.token || localStorage.getItem("token");
+    const token = authStore.token;
     if (!token) router.push("/");
 }
 

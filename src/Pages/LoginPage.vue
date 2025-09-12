@@ -73,7 +73,7 @@ const submitForm = async () => {
             email: email.value,
             password: password.value
         });
-
+        console.log(data)
         authStore.setUser(data);
         authStore.setToken(data.token);
         router.push('/task');
