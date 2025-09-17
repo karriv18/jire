@@ -1,9 +1,11 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import SideBar from '../components/SideBar.vue';
-import { useAuthStore } from '@/stores/auth';
+//import { useAuthStore } from '@/stores/auth';
 import api from '@/plugins/api';
-import router from '@/router';
+import axios from 'axios';
+import jwtDecode from 'jwt-decode';
+// import router from '@/router';
 
 onMounted(() => {
     fetchData();
@@ -11,7 +13,7 @@ onMounted(() => {
 })
 
 let items = ref([]);
-const authStore = useAuthStore();
+//const authStore = useAuthStore();
 
 
 const listToDo = computed(() =>
@@ -50,12 +52,18 @@ const onDrop = (evt, list) => {
 }
 
 const isValidToken = () => {
-    const token = authStore.token;
-    if (!token) router.push("/");
+    // const token = authStore.token;
+    // if (!token) router.push("/");
 }
 
 const fetchData = async () => {
-    api.get(`/tasks/getTaskAllByEmployeeId/${authStore.user.id}`)
+    let t0 = axios.defaults.headers.common['Authorization']?.split(' ')[1];
+
+    let t1 = jwtDecode(t0);
+    
+    console.log(t1);
+ 
+    api.get(`/tasks/getTaskAllByEmployeeId/${t1.sub}`)
         .then(response => {
             let res = response.data.tasks;
             items.value = res.map((task) => ({

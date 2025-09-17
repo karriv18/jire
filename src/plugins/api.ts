@@ -2,7 +2,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { useAuthStore } from "@/stores/auth";
 
 const api = axios.create({
-    baseURL: 'http://127.0.0.1:5000/api',
+    baseURL: 'http://127.0.0.1:8000/api',
     withCredentials: true,
 })
 
@@ -38,6 +38,21 @@ api.interceptors.response.use(response => response, async (error: AxiosError) =>
         }
     }
     return Promise.reject(error);
+})
+
+api.interceptors.response.use(resp => resp, async error => {
+    
+    if (error.response.status === 401) {
+        const { status, data } = await axios.post('/refresh', {}, {
+            withCredentials: true,
+        });
+
+        if (status === 200) {
+            axios.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
+
+            return axios(error.config);
+        }
+    }
 })
 
 export default api;

@@ -67,15 +67,18 @@ const submitForm = async () => {
             return;
         }
 
-        const apiUrl = "http://localhost:5000/api/auth/login";
+        const apiUrl = "http://127.0.0.1:8000/api/auth/login";
 
         const { data } = await axios.post(apiUrl, {
             email: email.value,
             password: password.value
         });
-        console.log(data)
+        
         authStore.setUser(data);
-        authStore.setToken(data.token);
+        authStore.setToken(data.access_token);
+
+        axios.defaults.headers.common['Authorization'] = `Bearer ${data.access_token}`;
+
         router.push('/task');
         return;
     }
