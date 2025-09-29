@@ -9,7 +9,7 @@ interface User {
 
 export const useAuthStore = defineStore('auth', () => {
     const user = ref<User | null>(null);
-    const token = ref<string | null>(localStorage.getItem("token"));
+    const token = ref<string | null>(null);
     const isAuthenticated = ref(false);
 
     const setUser = (userData: User | null) => {

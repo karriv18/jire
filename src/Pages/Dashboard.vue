@@ -2,7 +2,17 @@
 import SideBar from '@/components/SideBar.vue';
 import NavBar from '@/components/NavBar.vue';
 import DashboardCard from '@/components/DashboardCard.vue';
+import { useAuthStore } from '@/stores/auth';
+import { onMounted } from 'vue';
 
+onMounted(() => { 
+    getToken();
+}); 
+const authStore = useAuthStore(); 
+
+const getToken = () => { 
+    console.log(authStore.token)
+}
 </script>
 <template>
     <div class="d-flex flex-row">

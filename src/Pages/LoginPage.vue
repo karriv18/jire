@@ -6,18 +6,19 @@
             </div>
             <div data-mdb-input-init class="d-flex flex-column align-items-start mb-4">
 
-                <label for="email">Email</label>
+                <!-- <label for="email">Email</label>
                 <input type="email" id="email" class="form-control" placeholder="ex: john@example.com" v-model="email"
                     @blur="$v.email.$touch()" />
-                <span v-if="$v.email.$error" class="text-danger">Email is required</span>
+                <span v-if="$v.email.$error" class="text-danger">Email is required</span> -->
+                <BaseInput type="email" v-model="email" placeholder="Email" label="Email" />
+                <BaseInput type="password" v-model="password" placeholder="Password" label="Password" />
 
-                <label for="password" class="mt-2">Password</label>
+                <!-- <label for="password" class="mt-2">Password</label>
                 <input type="password" id="password" class="form-control" placeholder="******" v-model="password"
                     @blur="$v.password.$touch()" />
-                <span v-if="$v.password.$error" class="text-danger">Password is required</span>
+                <span v-if="$v.password.$error" class="text-danger">Password is required</span> -->
 
             </div>
-
             <div class="row mb-2">
                 <div class="col d-flex justify-content-center">
                     <div class="w-100 form-check">
@@ -43,7 +44,7 @@ import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 import { required } from '@vuelidate/validators';
-
+import BaseInput from '@/components/common/BaseInput.vue';
 import axios from 'axios';
 import { useAuthStore } from '@/stores/auth';
 
@@ -73,7 +74,7 @@ const submitForm = async () => {
             email: email.value,
             password: password.value
         });
-        
+
         authStore.setUser(data);
         authStore.setToken(data.access_token);
 
