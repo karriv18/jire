@@ -1,37 +1,22 @@
-<script setup>
-import router from '@/router';
-import { useAuthStore } from '@/stores/auth';
-
-const authStore = useAuthStore();
-
-const logout = () => {
-  authStore.logout();
-  router.push('/');
-}
-
-const goToDashboard = () => {
-  router.push('/dashboard');
-} 
-const goToTask = () => { 
-  router.push('/task');
-}
-</script>
-
 <template>
   <aside class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark" style="width: 200px; min-height: 100vh;">
-    <button @click="goToTask" class="bg-transparent border-0 d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+    <button @click="goToTask"
+      class="bg-transparent border-0 d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
       <span class="fs-4">Task Manager</span>
     </button>
     <hr />
     <ul class="nav nav-pills flex-column mb-auto">
       <li class="nav-item">
         <a href="#" class="d-flex nav-link text-white" aria-current="page">
-          <button @click="goToDashboard" class="bg-transparent text-light p-0 border-0"><i class="bi bi-house-door-fill me-2"></i> Dashboard</button>
+          <button @click="goToDashboard" class="bg-transparent text-light p-0 border-0"><i
+              class="bi bi-house-door-fill me-2"></i> Dashboard</button>
         </a>
       </li>
       <li>
         <a href="#" class="d-flex nav-link text-white">
-          <i class="bi bi-list-task me-2"></i> Teams
+          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-list-task me-2"></i> Teams
+          </button>
         </a>
       </li>
       <li>
@@ -62,3 +47,24 @@ const goToTask = () => {
     </div>
   </aside>
 </template>
+<script setup lang="ts">
+import router from '@/router';
+import { useAuthStore } from '@/stores/auth';
+
+const authStore = useAuthStore();
+
+const logout = () => {
+  authStore.logout();
+  router.push('/');
+}
+
+const goToDashboard = () => {
+  router.push('/dashboard');
+}
+const goToTask = () => {
+  router.push('/task');
+}
+const goToTeam = () => {
+  router.push('/team');
+}
+</script>

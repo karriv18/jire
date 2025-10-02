@@ -76,6 +76,10 @@ const fetchData = async () => {
         })
 }
 
+const goToCreateTask = () => {
+    router.push('/create-task');
+}
+
 </script>
 <template>
     <div class="d-flex flex-row">
@@ -92,7 +96,7 @@ const fetchData = async () => {
                     </div>
                 </div>
                 <div class="flex-1 container">
-                    <button id="show-modal" @click="showModal = true" class="border-0">+ Add Task</button>
+                    <button id="show-modal" @click="goToCreateTask" class="border-0">+ Add Task</button>
                 </div>
             </div>
             <div class="drop-zone" @drop="onDrop($event, 'in_progress')" @dragover.prevent @dragenter.prevent>

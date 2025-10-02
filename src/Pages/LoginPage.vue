@@ -1,50 +1,46 @@
 <template>
-    <div class="container d-flex flex-column justify-content-center align-items-center vh-100">
-        <form class="d-flex flex-column w-30 shadow p-3 mb-5 bg-white rounded">
-            <div class="d-flex flex-column align-items-center">
-                <h2 class="fw-bold">Log In</h2>
-            </div>
-            <div data-mdb-input-init class="d-flex flex-column align-items-start mb-4">
-
-                <!-- <label for="email">Email</label>
-                <input type="email" id="email" class="form-control" placeholder="ex: john@example.com" v-model="email"
-                    @blur="$v.email.$touch()" />
-                <span v-if="$v.email.$error" class="text-danger">Email is required</span> -->
-                <BaseInput type="email" v-model="email" placeholder="Email" label="Email" />
-                <BaseInput type="password" v-model="password" placeholder="Password" label="Password" />
-
-                <!-- <label for="password" class="mt-2">Password</label>
-                <input type="password" id="password" class="form-control" placeholder="******" v-model="password"
-                    @blur="$v.password.$touch()" />
-                <span v-if="$v.password.$error" class="text-danger">Password is required</span> -->
-
-            </div>
-            <div class="row mb-2">
-                <div class="col d-flex justify-content-center">
-                    <div class="w-100 form-check">
-                        <input class="form-check-input" type="checkbox" value="" id="form2Example31" />
-                        <label class="form-check-label" for="form2Example31">Remember me</label>
-                    </div>
+    <div class="container">
+        <section class="vh-100 d-flex flex-column">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+                <div class="col-md-9 col-lg-6 col-xl-5">
+                    <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw1.webp"
+                        class="img-fluid" alt="Sample image">
                 </div>
-                <div class="col">
-                    <a href="#!">Forgot password?</a>
+                <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+                    <form class="d-flex flex-column w-100 ">
+                        <BaseHeader header="Login" />
+                        <BaseInput type="email" v-model="email" placeholder="Email" label="Email" />
+                        <BaseInput type="password" v-model="password" placeholder="Password" label="Password" />
+                        <div class="d-flex align-items-center justify-content-between mb-3 pb-1">
+                            <div>
+                                <input class="form-check-input me-2" type="checkbox" value="" id="form2Example3" />
+                                <label class="form-check-label" for="form2Example3">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="#!" class="text-body">Forgot password?</a>
+                        </div>
+                        <button type="button" @click="submitForm" class="btn text-light bg-dark">Login</button>
+                        <div class="text-center text-lg-start mt-4 pt-2">
+                            <p class="small fw-bold mt-2 pt-1 mb-0">Don't have an account?
+                                <button type="button" class="btn" @click="goToSignUp">
+                                    Register
+                                </button>
+                            </p>
+                        </div>
+                    </form>
                 </div>
             </div>
-
-            <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block mb-4"
-                @click="submitForm">Sign In</button>
-            <div class="text-center">
-                <p>Not a member? <a href="/signup">Register</a></p>
-            </div>
-        </form>
+        </section>
     </div>
 </template>
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 import { required } from '@vuelidate/validators';
-import BaseInput from '@/components/common/BaseInput.vue';
+import BaseInput from '../components/common/BaseInput.vue';
+import BaseHeader from '../components/common/BaseHeader.vue';
 import axios from 'axios';
 import { useAuthStore } from '@/stores/auth';
 
@@ -86,9 +82,9 @@ const submitForm = async () => {
     catch (e) {
         console.log(e)
     }
-
 }
 
+const goToSignUp = () => {
+    router.push('/signup');
+}
 </script>
-
-<style scoped></style>
