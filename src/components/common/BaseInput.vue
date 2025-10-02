@@ -7,6 +7,7 @@ const props = defineProps<{
     placeholder: string;
     modelValue: string;
     type: string;
+    blur?: () => void;
 }>();
 
 const emit = defineEmits<{
@@ -15,10 +16,10 @@ const emit = defineEmits<{
 </script>
 <template>
     <div class="container">
-        <div class="d-flex justify-content-center align-items-center mx-auto  form-floating mb-3">
+        <div class="d-flex justify-content-center align-items-center mx-auto  form-floating ">
             <input :type="props.type" :id="props.id" :placeholder="props.placeholder" :value="props.modelValue"
-                class="d-flex align-items-center justify-content-center form-control bg-transparent shadow-none w-10 "
-                @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)" />
+                class="d-flex align-items-center justify-content-center form-control bg-transparent shadow-none w-100"
+                @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)" @blur="props.blur" />
             <label :for="props.id">{{ label }}</label>
         </div>
     </div>

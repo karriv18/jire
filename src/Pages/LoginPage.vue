@@ -7,10 +7,18 @@
                         class="img-fluid" alt="Sample image">
                 </div>
                 <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
-                    <form class="d-flex flex-column w-100 ">
+                    <form class="d-flex flex-column w-100">
                         <BaseHeader header="Login" />
-                        <BaseInput type="email" v-model="email" placeholder="Email" label="Email" />
-                        <BaseInput type="password" v-model="password" placeholder="Password" label="Password" />
+                        <div class="d-flex flex-column justify-content-start align-items-start mb-3">
+                            <BaseInput type="email" v-model="email" placeholder="Email" label="Email"
+                                :blur="() => { $v.email.$touch() }" />
+                            <span v-if="$v.email.$error" class="text-danger ms-3">Email is required!</span>
+                        </div>
+                        <div class="d-flex flex-column justify-content-start align-items-start mb-3">
+                            <BaseInput type="password" v-model="password" placeholder="Password" label="Password"
+                                :blur="() => { $v.password.$touch() }" />
+                            <span v-if="$v.password.$error" class="text-danger ms-3">Password is required!</span>
+                        </div>
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-1">
                             <div>
                                 <input class="form-check-input me-2" type="checkbox" value="" id="form2Example3" />
@@ -88,3 +96,4 @@ const goToSignUp = () => {
     router.push('/signup');
 }
 </script>
+<style></style>

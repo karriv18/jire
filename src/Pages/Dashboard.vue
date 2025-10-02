@@ -28,4 +28,5 @@ const getToken = () => {
     console.log(authStore.token)
 }
 </script>
-<style scoped></style>
+<style scoped>
+</style>

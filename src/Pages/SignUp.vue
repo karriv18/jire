@@ -1,33 +1,25 @@
 <template>
-    <!-- <div class="container d-flex flex-column justify-content-center align-items-center vh-100">
-        <form class="d-flex flex-column w-30 shadow p-3 mb-5 bg-white rounded">
-            <div class="d-flex flex-column align-items-center">
-                <h2 class="fw-bold">Sign Up</h2>
-            </div>
-            <div data-mdb-input-init class="d-flex flex-column align-items-start mb-4">
-                <BaseInput type="text" v-model="name" placeholder="Name" label="Name" @blur="$v.name.$touch()" />
-                <BaseInput type="email" v-model="email" placeholder="Email" label="Email" @blur="$v.name.$touch()" />
-                <BaseInput type="password" v-model="password" placeholder="Password" label="Password" @blur="$v.name.$touch()" />
-            </div>
-            <div class="row mb-2">
-                <div class="col d-flex flex-column align-items-center justify-content-center">
-                    <p>Already have an account? <a href="/login">Sign In</a></p>
-                </div>
-            </div>
-            <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block mb-4"
-                @click="createAnAccount">Sign Up</button>
-        </form>
-    </div> -->
     <div class="container">
         <section class="vh-100 d-flex flex-column">
             <div class="row d-flex justify-content-center align-items-center h-100">
                 <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
                     <form class="d-flex flex-column w-100 ">
                         <BaseHeader header="Sign Up" />
-                        <BaseInput type="name" v-model="name" placeholder="Name" label="Name" />
-                        <BaseInput type="email" v-model="email" placeholder="Email" label="Email" />
-                        <BaseInput type="password" v-model="password" placeholder="Password" label="Password" />
-
+                        <div class="d-flex flex-column justify-content-start align-items-start mb-3">
+                            <BaseInput type="name" v-model="name" placeholder="Name" label="Name"
+                                :blur="() => { $v.name.$touch() }" />
+                            <span v-if="$v.name.$error" class="text-danger ms-3">Name is required!</span>
+                        </div>
+                        <div class="d-flex flex-column justify-content-start align-items-start mb-3">
+                            <BaseInput type="email" v-model="email" placeholder="Email" label="Email"
+                                :blur="() => { $v.email.$touch() }" />
+                            <span v-if="$v.email.$error" class="text-danger ms-3">Email is required!</span>
+                        </div>
+                        <div class="d-flex flex-column justify-content-start align-items-start mb-3">
+                            <BaseInput type="password" v-model="password" placeholder="Password" label="Password"
+                                :blur="() => { $v.password.$touch() }" />
+                            <span v-if="$v.password.$error" class="text-danger ms-3">Password is required!</span>
+                        </div>
                         <button type="button" @click="createAnAccount" class="btn text-light bg-dark">Sign Up</button>
                         <div class="text-center text-lg-start mt-4 pt-2">
                             <p class="small fw-bold mt-2 pt-1 mb-0">Already have an account?
@@ -44,7 +36,6 @@
                 </div>
             </div>
         </section>
-
     </div>
 </template>
 <script setup lang="ts">

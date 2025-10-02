@@ -1,3 +1,44 @@
+<template>
+    <div class="d-flex flex-row">
+        <SideBar />
+        <div class="d-flex flex-row gap-2 align-items-start justify-content-start h-100">
+            <div class="drop-zone d-flex flex-column " @drop="onDrop($event, 'todo')" @dragover.prevent
+                @dragenter.prevent>
+                <h1 class="header">To do</h1>
+                <div class="drag-el" v-for="item in listToDo" :key="item.id" draggable="true"
+                    @dragstart="startDrag($event, item)">
+                    <div class="description">
+                        <p>{{ item.name }}</p>
+                        <h6>{{ item.description }}</h6>
+                    </div>
+                </div>
+                <div class="flex-1 container">
+                    <button id="show-modal" @click="showAddTask" class="border-0">+ Add Task</button>
+                </div>
+            </div>
+            <div class="drop-zone" @drop="onDrop($event, 'in_progress')" @dragover.prevent @dragenter.prevent>
+                <h1 class="header">In Progress</h1>
+                <div class="drag-el" v-for="item in listInProgress" :key="item.id" draggable="true"
+                    @dragstart="startDrag($event, item)">
+                    <div class="description">
+                        <p>{{ item.name }}</p>
+                        <h6>{{ item.description }}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="drop-zone" @drop="onDrop($event, 'done')" @dragover.prevent @dragenter.prevent>
+                <h1 class="header">Done</h1>
+                <div class="drag-el" v-for="item in listDone" :key="item.id" draggable="true"
+                    @dragstart="startDrag($event, item)">
+                    <div class="description">
+                        <p>{{ item.name }}</p>
+                        <h6>{{ item.description }}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import SideBar from '../components/SideBar.vue';
@@ -76,53 +117,14 @@ const fetchData = async () => {
         })
 }
 
-const goToCreateTask = () => {
-    router.push('/create-task');
+// const goToCreateTask = () => {
+//     router.push('/create-task');
+// }
+const showAddTask = () => {
+    alert("This feature is coming soon!");
 }
 
 </script>
-<template>
-    <div class="d-flex flex-row">
-        <SideBar />
-        <div class="d-flex flex-row gap-2 align-items-start justify-content-start h-100">
-            <div class="drop-zone d-flex flex-column " @drop="onDrop($event, 'todo')" @dragover.prevent
-                @dragenter.prevent>
-                <h1 class="header">To do</h1>
-                <div class="drag-el" v-for="item in listToDo" :key="item.id" draggable="true"
-                    @dragstart="startDrag($event, item)">
-                    <div class="description">
-                        <p>{{ item.name }}</p>
-                        <h6>{{ item.description }}</h6>
-                    </div>
-                </div>
-                <div class="flex-1 container">
-                    <button id="show-modal" @click="goToCreateTask" class="border-0">+ Add Task</button>
-                </div>
-            </div>
-            <div class="drop-zone" @drop="onDrop($event, 'in_progress')" @dragover.prevent @dragenter.prevent>
-                <h1 class="header">In Progress</h1>
-                <div class="drag-el" v-for="item in listInProgress" :key="item.id" draggable="true"
-                    @dragstart="startDrag($event, item)">
-                    <div class="description">
-                        <p>{{ item.name }}</p>
-                        <h6>{{ item.description }}</h6>
-                    </div>
-                </div>
-            </div>
-            <div class="drop-zone" @drop="onDrop($event, 'done')" @dragover.prevent @dragenter.prevent>
-                <h1 class="header">Done</h1>
-                <div class="drag-el" v-for="item in listDone" :key="item.id" draggable="true"
-                    @dragstart="startDrag($event, item)">
-                    <div class="description">
-                        <p>{{ item.name }}</p>
-                        <h6>{{ item.description }}</h6>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</template>
-
 <style scoped>
 .drop-zone {
     background-color: #eee;
