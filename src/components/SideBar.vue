@@ -1,32 +1,63 @@
 <template>
-  <aside class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark" style="width: 200px; min-height: 100vh;">
+  <aside class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark gap-2" style="width: 250px; min-height: 100vh;">
     <button @click="goToTask"
-      class="bg-transparent border-0 d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-      <span class="fs-4">Task Manager</span>
+      class="bg-transparent border-0  mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+      <span class="fs-4 fw-bold">Jirac.io</span>
     </button>
-    <hr />
     <ul class="nav nav-pills flex-column mb-auto">
       <li class="nav-item">
         <a href="#" class="d-flex nav-link text-white" aria-current="page">
-          <button @click="goToDashboard" class="bg-transparent text-light p-0 border-0"><i
-              class="bi bi-house-door-fill me-2"></i> Dashboard</button>
+          <button @click="goToDashboard" class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-columns me-2"></i> Dashboard</button>
         </a>
       </li>
       <li>
         <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-list-task me-2"></i> Teams
+          <button class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-bullseye me-2"></i> Tracking
           </button>
         </a>
       </li>
       <li>
         <a href="#" class="d-flex nav-link text-white">
-          <i class="bi bi-clock-history me-2"></i> Sprint
+          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-clock-history me-2"></i> Sprint
+          </button>
         </a>
       </li>
       <li>
         <a href="#" class="d-flex nav-link text-white">
-          <i class="bi bi-check2-circle me-2"></i> Kanban
+          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-kanban me-2"></i> Kanban
+          </button>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="d-flex nav-link text-white">
+          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-people-fill me-2"></i> Teams
+          </button>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="d-flex nav-link text-white">
+          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-clock-history me-2"></i> History
+          </button>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="d-flex nav-link text-white">
+          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-envelope me-2"></i> Inbox
+          </button>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="d-flex nav-link text-white">
+          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-gear me-2"></i> Setting
+          </button>
         </a>
       </li>
     </ul>

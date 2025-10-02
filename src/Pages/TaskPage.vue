@@ -1,6 +1,7 @@
 <template>
     <div class="d-flex flex-row">
         <SideBar />
+
         <div class="d-flex flex-row gap-2 align-items-start justify-content-start h-100">
             <div class="drop-zone d-flex flex-column " @drop="onDrop($event, 'todo')" @dragover.prevent
                 @dragenter.prevent>
@@ -13,7 +14,7 @@
                     </div>
                 </div>
                 <div class="flex-1 container">
-                    <button id="show-modal" @click="showAddTask" class="border-0">+ Add Task</button>
+                    <button id="show-modal" @click="showModal = true" class="border-0">+ Add Task</button>
                 </div>
             </div>
             <div class="drop-zone" @drop="onDrop($event, 'in_progress')" @dragover.prevent @dragenter.prevent>
@@ -36,8 +37,10 @@
                     </div>
                 </div>
             </div>
+            <BaseModalInput :show="showModal" title="Add New Task" @confirm="handleConfirm"/>
         </div>
     </div>
+
 </template>
 <script setup>
 import { ref, computed, onMounted } from 'vue'
@@ -47,6 +50,7 @@ import api from '@/plugins/api';
 import axios from 'axios';
 import jwtDecode from 'jwt-decode';
 import router from '@/router';
+import BaseModalInput from '@/components/common/BaseModalInput.vue';
 
 onMounted(() => {
     fetchData();
@@ -117,11 +121,11 @@ const fetchData = async () => {
         })
 }
 
-// const goToCreateTask = () => {
-//     router.push('/create-task');
-// }
-const showAddTask = () => {
-    alert("This feature is coming soon!");
+
+const showModal = ref(false);
+
+const handleConfirm = () => {
+    showModal.value = false;
 }
 
 </script>

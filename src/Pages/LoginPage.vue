@@ -51,7 +51,6 @@ import BaseInput from '../components/common/BaseInput.vue';
 import BaseHeader from '../components/common/BaseHeader.vue';
 import axios from 'axios';
 import { useAuthStore } from '@/stores/auth';
-
 const email = ref("");
 const password = ref("");
 const router = useRouter();

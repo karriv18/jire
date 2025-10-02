@@ -10,6 +10,7 @@
                 <DashboardCard title="Ended Project" :value="10" description="Increased from last month" />
             </div>
         </div>
+
     </div>
 </template>
 <script setup lang="ts">
@@ -27,6 +28,9 @@ const authStore = useAuthStore();
 const getToken = () => {
     console.log(authStore.token)
 }
+
+
+
 </script>
 <style scoped>
 </style>
