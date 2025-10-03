@@ -45,4 +45,7 @@ const confirm = () => emit("confirm");
 .modal {
     background-color: rgba(0, 0, 0, 0.5);
 }
+.container {
+    background-color: rgb(255,255, 255);
+}
 </style>

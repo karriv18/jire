@@ -96,6 +96,6 @@ const goToTask = () => {
   router.push('/task');
 }
 const goToTeam = () => {
-  router.push('/team');
+  router.push('/teams');
 }
 </script>
