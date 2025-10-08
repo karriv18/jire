@@ -56,7 +56,7 @@
       <li>
         <a href="#" class="d-flex nav-link text-white">
           <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-gear me-2"></i> Setting
+            <i class="bi bi-gear me-2"></i> Settings
           </button>
         </a>
       </li>

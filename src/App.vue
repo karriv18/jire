@@ -1,5 +1,7 @@
 <template>
- <router-view />
+  <div class="bg-light">
+    <router-view />
+  </div>
 </template>
 
 <script lang="ts">

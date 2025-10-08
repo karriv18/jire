@@ -1,7 +1,6 @@
 <template>
     <div class="d-flex flex-row">
         <SideBar />
-
         <div class="d-flex flex-row gap-2 align-items-start justify-content-start h-100">
             <div class="drop-zone d-flex flex-column " @drop="onDrop($event, 'todo')" @dragover.prevent
                 @dragenter.prevent>
@@ -45,20 +44,20 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import SideBar from '../components/SideBar.vue';
-import { useAuthStore } from '@/stores/auth';
-import api from '@/plugins/api';
-import axios from 'axios';
-import jwtDecode from 'jwt-decode';
-import router from '@/router';
+// import { useAuthStore } from '@/stores/auth';
+// import api from '@/plugins/api';
+// import axios from 'axios';
+// import jwtDecode from 'jwt-decode';
+// import router from '@/router';
 import BaseModalInput from '@/components/common/BaseModalInput.vue';
 
 onMounted(() => {
-    fetchData();
-    isValidToken();
+    // fetchData();
+    // isValidToken();
 })
 
 let items = ref([]);
-const authStore = useAuthStore();
+// const authStore = useAuthStore();
 
 
 const listToDo = computed(() =>
@@ -84,42 +83,42 @@ const onDrop = (evt, list) => {
     const item = items.value.find((item) => item.id == itemID);
     item.status = list;
 
-    api.post("/tasks/updateStatus", {
-        id: item.id,
-        status: item.status,
-    })
-        .then(response => {
-            console.log(response);
-        })
-        .catch(error => {
-            console.error(error)
-        })
+    // api.post("/tasks/updateStatus", {
+    //     id: item.id,
+    //     status: item.status,
+    // })
+    //     .then(response => {
+    //         console.log(response);
+    //     })
+    //     .catch(error => {
+    //         console.error(error)
+    //     })
 }
 
-const isValidToken = () => {
-    const token = authStore.token;
-    if (!token) router.push("/");
-}
+// const isValidToken = () => {
+//     const token = authStore.token;
+//     if (!token) router.push("/");
+// }
 
-const fetchData = async () => {
-    let t0 = axios.defaults.headers.common['Authorization']?.split(' ')[1];
+// const fetchData = async () => {
+//     let t0 = axios.defaults.headers.common['Authorization']?.split(' ')[1];
 
-    let t1 = jwtDecode(t0);
-    api.get(`/tasks/getTaskAllByEmployeeId/${t1.sub}`)
-        .then(response => {
-            let res = response.data.tasks;
-            items.value = res.map((task) => ({
-                id: task.id,
-                name: task.name,
-                description: task.description,
-                status: task.status
-            }));
-        })
-        .catch(error => {
-            error = "Error fetching data: " + error.message;
-            console.log("Error fetch data: " + error);
-        })
-}
+//     let t1 = jwtDecode(t0);
+//     api.get(`/tasks/getTaskAllByEmployeeId/${t1.sub}`)
+//         .then(response => {
+//             let res = response.data.tasks;
+//             items.value = res.map((task) => ({
+//                 id: task.id,
+//                 name: task.name,
+//                 description: task.description,
+//                 status: task.status
+//             }));
+//         })
+//         .catch(error => {
+//             error = "Error fetching data: " + error.message;
+//             console.log("Error fetch data: " + error);
+//         })
+// }
 
 
 const showModal = ref(false);

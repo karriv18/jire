@@ -49,12 +49,12 @@ import { useVuelidate } from '@vuelidate/core';
 import { required } from '@vuelidate/validators';
 import BaseInput from '../components/common/BaseInput.vue';
 import BaseHeader from '../components/common/BaseHeader.vue';
-import axios from 'axios';
-import { useAuthStore } from '@/stores/auth';
+// import axios from 'axios';
+// import { useAuthStore } from '@/stores/auth';
 const email = ref("");
 const password = ref("");
 const router = useRouter();
-const authStore = useAuthStore();
+// const authStore = useAuthStore();
 
 const rules = computed(() => ({
     email: { required },
@@ -71,19 +71,19 @@ const submitForm = async () => {
             return;
         }
 
-        const apiUrl = "http://127.0.0.1:8000/api/auth/login";
+        // const apiUrl = "http://127.0.0.1:8000/api/auth/login";
 
-        const { data } = await axios.post(apiUrl, {
-            email: email.value,
-            password: password.value
-        });
+        // const { data } = await axios.post(apiUrl, {
+        //     email: email.value,
+        //     password: password.value
+        // });
 
-        authStore.setUser(data);
-        authStore.setToken(data.access_token);
+        // authStore.setUser(data);
+        // authStore.setToken(data.access_token);
 
-        axios.defaults.headers.common['Authorization'] = `Bearer ${data.access_token}`;
+        // axios.defaults.headers.common['Authorization'] = `Bearer ${data.access_token}`;
 
-        router.push('/task');
+        router.push('/dashboard');
         return;
     }
     catch (e) {
