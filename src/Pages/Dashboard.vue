@@ -15,11 +15,11 @@
                 </div>
                 <div class="container mb-2">
                     <div class="row">
-                        <div class="col-sm-8 rounded border p-5">
+                        <div class="col-sm-8 rounded border p-5 bg-white">
                             <h5 class="card-title">Tasks</h5>
                             <canvas ref="lineChart"></canvas>
                         </div>
-                        <div class="col-sm-4 rounded border p-5">
+                        <div class="col-sm-4 rounded border p-5 bg-white">
                             <h5 class="card-title">Performance</h5>
                             <canvas ref="dougNutChart" class="w-full"></canvas>
                         </div>
