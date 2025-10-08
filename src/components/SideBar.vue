@@ -27,8 +27,8 @@
       </li>
       <li>
         <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-kanban me-2"></i> Kanban
+          <button @click="goToTask" class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-kanban me-2"></i> Tasks
           </button>
         </a>
       </li>
