@@ -1,10 +1,10 @@
 <template>
     <div class="d-flex flex-row">
         <SideBar />
-        <div class="flex-grow-1">
-            <!-- <NavBar /> -->
+        <div class="flex-grow-1 p-2">
+            <NavBar />
             <div class="container">
-                <h4>Dashboard</h4>
+                <h5>Dashboard</h5>
                 <div class="container mb-2">
                     <div class="row gap-2">
                         <DashboardCard title="Total Project" :value="24" description="Increased from last month" />
@@ -15,11 +15,11 @@
                 </div>
                 <div class="container mb-2">
                     <div class="row">
-                        <div class="col-sm-8 border p-5">
+                        <div class="col-sm-8 rounded border p-5">
                             <h5 class="card-title">Tasks</h5>
                             <canvas ref="lineChart"></canvas>
                         </div>
-                        <div class="col-sm-4 border p-5">
+                        <div class="col-sm-4 rounded border p-5">
                             <h5 class="card-title">Performance</h5>
                             <canvas ref="dougNutChart" class="w-full"></canvas>
                         </div>
@@ -29,8 +29,10 @@
         </div>
     </div>
 </template>
+
 <script setup lang="ts">
 import SideBar from '@/components/SideBar.vue';
+import NavBar from '@/components/NavBar.vue';
 import { ref, onMounted } from "vue";
 import {
     Chart,
@@ -47,7 +49,6 @@ import {
     Legend,
     Title
 } from "chart.js";
-// import NavBar from '@/components/NavBar.vue';
 import DashboardCard from '@/components/DashboardCard.vue';
 // import { useAuthStore } from '@/stores/auth';
 // import { onMounted } from 'vue';

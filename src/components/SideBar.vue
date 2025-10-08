@@ -13,8 +13,8 @@
       </li>
       <li>
         <a href="#" class="d-flex nav-link text-white">
-          <button class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-bullseye me-2"></i> Tracking
+          <button @click="goToProjects" class="bg-transparent text-light p-0 border-0">
+            <i class="bi bi-card-checklist me-2"></i> Projects
           </button>
         </a>
       </li>
@@ -97,5 +97,8 @@ const goToTask = () => {
 }
 const goToTeam = () => {
   router.push('/teams');
+}
+const goToProjects = () => { 
+  router.push('/projects/index');
 }
 </script>
