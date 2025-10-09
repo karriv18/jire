@@ -45,8 +45,7 @@ import useVuelidate from '@vuelidate/core';
 import { required } from '@vuelidate/validators';
 import BaseHeader from '@/components/common/BaseHeader.vue';
 import BaseInput from '@/components/common/BaseInput.vue';
-import axios from 'axios';
-
+import api from '@/plugins/api';
 const name = ref("");
 const email = ref("");
 const position = "admin";
@@ -65,12 +64,12 @@ const createAnAccount = async () => {
     try {
         const isValid = await $v.value.$validate();
 
-        const apiUrl = "http://127.0.0.1:8000/api/auth/signup";
 
         if (!isValid) {
             return;
         }
-        await axios.post(apiUrl, {
+        // http://127.0.0.1:8000/api/auth/signup"
+        await api.post('/auth/signup', {
             name: name.value,
             email: email.value,
             position,

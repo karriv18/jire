@@ -19,6 +19,7 @@
     "bootstrap-vue-next": "^0.30.5",
     "chart.js": "^4.5.0",
     "core-js": "^3.8.3",
+    "cors": "^2.8.5",
     "jwt-decode": "^3.1.2",
     "pinia": "^3.0.3",
     "pinia-plugin-persistedstate": "^4.5.0",

@@ -50,17 +50,16 @@ import {
     Title
 } from "chart.js";
 import DashboardCard from '@/components/DashboardCard.vue';
-// import { useAuthStore } from '@/stores/auth';
-// import { onMounted } from 'vue';
+import { useAuthStore } from '@/stores/auth';
 
-// onMounted(() => {
-//     getToken();
-// });
-// const authStore = useAuthStore();
+onMounted(() => {
+    getToken();
+});
+const authStore = useAuthStore();
 
-// const getToken = () => {
-//     console.log(authStore.token)
-// }
+const getToken = () => {
+    console.log(authStore.token)
+}
 Chart.register(PieController, ArcElement, Tooltip, Legend, Title, BarController, BarElement, LineController, LineElement, LinearScale, CategoryScale, PointElement);
 
 const pieChart = ref<HTMLCanvasElement | null>(null);
