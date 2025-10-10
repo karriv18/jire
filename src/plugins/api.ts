@@ -3,7 +3,7 @@ import { useAuthStore } from "@/stores/auth";
 
 const api = axios.create({
     baseURL: 'http://127.0.0.1:5000/api',
-    // withCredentials: true,
+    withCredentials: true,
 })
 
 // api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
@@ -20,7 +20,7 @@ api.interceptors.response.use(response => response, async (error: AxiosError) =>
     const authStore = useAuthStore();
     if (error.response && error.response.status === 401) {
         try {
-            const { status, data } = await api.post('/auth/refresh', {}, { withCredentials: true });
+            const { status, data } = await api.post('/auth/refresh', {});
 
             // const newToken = (response.data as any).access_token;
 

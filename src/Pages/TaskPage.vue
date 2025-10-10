@@ -61,11 +61,11 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import SideBar from '../components/SideBar.vue';
-// import { useAuthStore } from '@/stores/auth';
 import api from '@/plugins/api';
+// import { useAuthStore } from '@/stores/auth';
 // import axios from 'axios';
-import jwtDecode from 'jwt-decode';
 // import router from '@/router';
+import jwtDecode from 'jwt-decode';
 import BaseModalInput from '@/components/common/BaseModalInput.vue';
 import TaskCard from '@/components/tasks/TaskCard.vue';
 onMounted(() => {
@@ -166,7 +166,8 @@ const fetchData = async () => {
     let t0 = api.defaults.headers.common['Authorization']?.split(' ')[1];
 
     let t1 = jwtDecode(t0);
-    api.get(`/tasks/getTaskAllByEmployeeId/${t1?.sub}`)
+
+    api.get(`/employee/getUserById/${t1?.sub}`)
         .then(response => {
             let res = response.data.tasks;
             items.value = res.map((task) => ({
@@ -203,13 +204,4 @@ const handleClose = () => {
     width: 25vw;
 }
 
-.drag-el {
-    /* background-color: #fff;
-    margin-bottom: 10px;
-    padding: 5px;
-    height: 30%;
-    display: flex;
-    align-items: center;
-    justify-content: center; */
-}
 </style>
