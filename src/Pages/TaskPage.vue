@@ -63,14 +63,13 @@ import { ref, computed, onMounted } from 'vue'
 import SideBar from '../components/SideBar.vue';
 import api from '@/plugins/api';
 // import { useAuthStore } from '@/stores/auth';
-// import axios from 'axios';
 // import router from '@/router';
 import jwtDecode from 'jwt-decode';
 import BaseModalInput from '@/components/common/BaseModalInput.vue';
 import TaskCard from '@/components/tasks/TaskCard.vue';
 onMounted(() => {
-    fetchData();
     // isValidToken();
+    fetchData();
 });
 
 interface TaskInterface {
@@ -85,42 +84,43 @@ interface TaskInterface {
 }
 
 let items = ref<TaskInterface[]>([
-    {
-        id: 0,
-        title: 'Item A',
-        status: 'todo',
-        name: 'Sample',
-        description: 'Maangas',
-        storyPoints: 1,
-        days: 12,
-        comments: 'Nice work'
+    // {
+    //     id: 0,
+    //     title: 'Item A',
+    //     status: 'todo',
+    //     name: 'Sample',
+    //     description: 'Maangas',
+    //     storyPoints: 1,
+    //     days: 12,
+    //     comments: 'Nice work'
 
-    },
-    {
-        id: 1,
-        title: 'Item B',
-        status: 'todo',
-        name: 'Sample',
-        description: 'Maangas',
-        storyPoints: 1,
-        days: 12,
-        comments: 'Nice work'
-    },
-    {
-        id: 2,
-        title: 'Item C',
-        status: 'todo',
-        name: 'Sample',
-        description: 'Maangas',
-        storyPoints: 1,
-        days: 12,
-        comments: 'Nice work'
-    },
+    // },
+    // {
+    //     id: 1,
+    //     title: 'Item B',
+    //     status: 'todo',
+    //     name: 'Sample',
+    //     description: 'Maangas',
+    //     storyPoints: 1,
+    //     days: 12,
+    //     comments: 'Nice work'
+    // },
+    // {
+    //     id: 2,
+    //     title: 'Item C',
+    //     status: 'todo',
+    //     name: 'Sample',
+    //     description: 'Maangas',
+    //     storyPoints: 1,
+    //     days: 12,
+    //     comments: 'Nice work'
+    // },
 ]);
 // const authStore = useAuthStore();
 
-const listToDo = computed(() =>
-    items.value.filter((item) => item.status === 'todo')
+const listToDo = computed(() => {
+    return items.value.filter((item) => item.status === 'todo');
+}
 )
 
 const listInProgress = computed(() =>
@@ -145,21 +145,22 @@ const onDrop = (evt: any, status: string) => {
 
     item.status = status;
 
-    // api.post("/tasks/updateStatus", {
-    //     id: item.id,
-    //     status: item.status,
-    // })
-    //     .then(response => {
-    //         console.log(response);
-    //     })
-    //     .catch(error => {
-    //         console.error(error)
-    //     })
+    api.post("/tasks/updateStatus", {
+        id: item.id,
+        status: item.status,
+    })
+        .then(response => {
+            console.log(response);
+        })
+        .catch(error => {
+            console.error(error)
+        })
 }
 
 // const isValidToken = () => {
 //     const token = authStore.token;
 //     if (!token) router.push("/");
+    
 // }
 
 const fetchData = async () => {
@@ -167,12 +168,15 @@ const fetchData = async () => {
 
     let t1 = jwtDecode(t0);
 
-    api.get(`/employee/getUserById/${t1?.sub}`)
+    api.get(`/tasks/getTaskAllByEmployeeId/${t1?.sub}`)
         .then(response => {
             let res = response.data.tasks;
-            items.value = res.map((task) => ({
+            console.log(res)
+            items.value = res.map((task: TaskInterface) => ({
                 id: task.id,
                 name: task.name,
+                title: task.title,
+                storyPoints: task.storyPoints,
                 description: task.description,
                 status: task.status
             }));
@@ -203,5 +207,4 @@ const handleClose = () => {
     height: 100%;
     width: 25vw;
 }
-
 </style>

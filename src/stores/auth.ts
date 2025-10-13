@@ -21,7 +21,6 @@ export const useAuthStore = defineStore('auth', () => {
         isAuthenticated.value = !!authToken;
 
         if (!authToken) {
-            localStorage.removeItem('token');
             return;
         }
         localStorage.setItem("token", authToken);
@@ -30,7 +29,6 @@ export const useAuthStore = defineStore('auth', () => {
     const logout = () => {
         user.value = null;
         token.value = null;
-        localStorage.removeItem("token");
         isAuthenticated.value = false;
     }
 

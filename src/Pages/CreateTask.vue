@@ -11,8 +11,8 @@
                             @blur="$v.title.$touch()" />
                         <span v-if="$v.title.$error" class="text-danger">Title is required</span>
                         <label for="description">Task Description</label>
-                        <textarea class="form-control" rows="4" id="description"
-                            @blur="$v.description.$touch()" v-model="description"></textarea>
+                        <textarea class="form-control" rows="4" id="description" @blur="$v.description.$touch()"
+                            v-model="description"></textarea>
                         <span v-if="$v.description.$error" class="text-danger">Title is required</span>
                         <button type="button" class="border-0" @click="createTask">Add task</button>
                     </div>

@@ -18,7 +18,7 @@ const close = () => emit("close");
 const confirm = () => emit("confirm");
 
 const task = ref("");
-
+const storyPoints = ref(0);
 </script>
 <template>
     <div v-if="show" class="modal fade show d-block" tabindex="-1" role="dialog" @click.self="close">
@@ -41,6 +41,9 @@ const task = ref("");
                                 <label for="floatingTextarea2">Description</label>
                             </div>
                         </div>
+                    </div>
+                    <div class="d-flex flex-colum justify-content-start align-items-start mb-3">
+                        <BaseInput type="number" v-model="storyPoints" placeholder="Story Points" label="Story Points" />
                     </div>
                 </div>
                 <div class="modal-footer">

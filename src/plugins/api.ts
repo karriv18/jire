@@ -16,52 +16,66 @@ const api = axios.create({
 //     return config;
 // })
 
-api.interceptors.response.use(response => response, async (error: AxiosError) => {
-    const authStore = useAuthStore();
-    if (error.response && error.response.status === 401) {
-        try {
-            const { status, data } = await api.post('/auth/refresh', {});
+api.interceptors.response.use(resp => resp, async error => {
+    console.log("Hello")
+    if (error.response.status === 401) {
+        const { status, data } = await api.post('/auth/refresh', {}); 
 
-            // const newToken = (response.data as any).access_token;
+        if (status === 200) { 
+            api.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
 
-            // authStore.setToken(newToken);
-
-            // if (error.config) {
-            //     error.config.headers = error.config.headers || {};
-            //     error.config.headers.Authorization = `Bearer ${newToken}`;
-            //     return api.request(error.config);
-            // }
-            if (status === 200 && data.token) {
-                api.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
-
-                const originalConfig = error.config as AxiosRequestConfig;
-
-                originalConfig.headers = originalConfig.headers || {};
-                originalConfig.headers['Authorization'] = `Bearer ${data.token}`;
-
-                return api(originalConfig);
-            }
-
-        }
-        catch (refreshError) {
-            authStore.logout();
+            return api(error.config);
         }
     }
-    return Promise.reject(error);
-    // if (error.response?.status === 401) {
-    //     const { status, data } = await axios.post('/auth/refresh/', {}, { withCredentials: true })
-
-    //     if (status === 200){ 
-    //         api.defaults.headers.common['Authorization'] = `Bearer ${data.token}`; 
-    //         return api.request(error.config);
-    //     }
-    // }
+    return error;
 })
+// api.interceptors.response.use(response => response, async (error: AxiosError) => {
+//     const authStore = useAuthStore();
+//     console.log(error.response && error.response.status === 401);
+//     if (error.response && error.response.status === 401) {
+//         try {
+//             const { status, data } = await api.post('/auth/refresh', {});
+
+//             // const newToken = (response.data as any).access_token;
+
+//             // authStore.setToken(newToken);
+
+//             // if (error.config) {
+//             //     error.config.headers = error.config.headers || {};
+//             //     error.config.headers.Authorization = `Bearer ${newToken}`;
+//             //     return api.request(error.config);
+//             // }
+//             if (status === 200 && data.token) {
+//                 api.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
+
+//                 const originalConfig = error.config as AxiosRequestConfig;
+
+//                 originalConfig.headers = originalConfig.headers || {};
+//                 originalConfig.headers['Authorization'] = `Bearer ${data.token}`;
+
+//                 return api(originalConfig);
+//             }
+
+//         }
+//         catch (refreshError) {
+//             authStore.logout();
+//         }
+//     }
+//     return Promise.reject(error);
+//     // if (error.response?.status === 401) {
+//     //     const { status, data } = await axios.post('/auth/refresh/', {}, { withCredentials: true })
+
+//     //     if (status === 200){ 
+//     //         api.defaults.headers.common['Authorization'] = `Bearer ${data.token}`; 
+//     //         return api.request(error.config);
+//     //     }
+//     // }
+// })
 
 // api.interceptors.response.use(resp => resp, async error => {
 
 //     if (error.response.status === 401) {
-//         const { status, data } = await axios.post('/refresh', {}, {
+//         const { status, data } = await axios.post('/auth/refresh', {}, {
 //             withCredentials: true,
 //         });
 
