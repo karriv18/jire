@@ -1,7 +1,6 @@
 <template>
   <aside class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark gap-2" style="width: 250px; min-height: 100vh;">
-    <button @click="goToTask"
-      class="bg-transparent border-0  mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+    <button @click="goToTask" class="bg-transparent border-0  mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
       <span class="fs-4 fw-bold">Jirac.io</span>
     </button>
     <ul class="nav nav-pills flex-column mb-auto">
@@ -20,7 +19,7 @@
       </li>
       <li>
         <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
+          <button @click="goToSprint" class="bg-transparent text-light p-0 border-0">
             <i class="bi bi-clock-history me-2"></i> Sprint
           </button>
         </a>
@@ -34,29 +33,15 @@
       </li>
       <li>
         <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
+          <button @click="goToTeams" class="bg-transparent text-light p-0 border-0">
             <i class="bi bi-people-fill me-2"></i> Teams
           </button>
         </a>
       </li>
       <li>
         <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-clock-history me-2"></i> History
-          </button>
-        </a>
-      </li>
-      <li>
-        <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
+          <button @click="goToInbox" class="bg-transparent text-light p-0 border-0">
             <i class="bi bi-envelope me-2"></i> Inbox
-          </button>
-        </a>
-      </li>
-      <li>
-        <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToTeam" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-gear me-2"></i> Settings
           </button>
         </a>
       </li>
@@ -68,7 +53,14 @@
         <strong>User</strong>
       </a>
       <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
-        <li><a class="dropdown-item" href="#">Settings</a></li>
+        <li>
+          <a class="dropdown-item" href="#">
+            <button @click="goToSettings"
+              class="bg-transparent text-light p-0 border-0">
+              Settings
+            </button>
+          </a>
+        </li>
         <li><a class="dropdown-item" href="#">Profile</a></li>
         <li>
           <hr class="dropdown-divider" />
@@ -92,13 +84,28 @@ const logout = () => {
 const goToDashboard = () => {
   router.push('/dashboard');
 }
+
 const goToTask = () => {
   router.push('/task');
 }
-const goToTeam = () => {
-  router.push('/teams');
+
+const goToSprint = () => {
+  router.push('/sprint/index');
 }
-const goToProjects = () => { 
+
+const goToProjects = () => {
   router.push('/projects/index');
+}
+
+const goToTeams = () => {
+  router.push('/teams/index');
+}
+
+const goToInbox = () => {
+  router.push('/inbox/index');
+}
+
+const goToSettings = () => {
+  router.push('/settings/index');
 }
 </script>
