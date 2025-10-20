@@ -2,7 +2,7 @@
     <div class="card-body">
         <div class="d-flex flex-row justify-content-between align-items-center">
             <h5 class="card-title">{{ props.item.title }}</h5>
-            <p class="card-text">{{ props.item.days }}</p>
+            <p class="card-text">{{ props.item.storyPoints }}</p>
         </div>
         <p class="card-text">{{ props.item.description }}</p>
     </div>

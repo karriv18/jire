@@ -49,7 +49,7 @@
                                 <TaskCard :item="item" />
                             </div>
                         </div>
-                        <BaseModalInput :show="showModal" title="Add New Task" @confirm="handleConfirm"
+                        <BaseModalInput :show="showModal" header="Form Task" @confirm="handleConfirm"
                             @close="handleClose" />
                     </div>
                 </div>
@@ -62,9 +62,9 @@
 import { ref, computed, onMounted } from 'vue'
 import SideBar from '../components/SideBar.vue';
 import api from '@/plugins/api';
-// import { useAuthStore } from '@/stores/auth';
+import { useAuthStore } from '@/stores/auth';
 // import router from '@/router';
-import jwtDecode from 'jwt-decode';
+// import jwtDecode from 'jwt-decode';
 import BaseModalInput from '@/components/common/BaseModalInput.vue';
 import TaskCard from '@/components/tasks/TaskCard.vue';
 onMounted(() => {
@@ -78,45 +78,14 @@ interface TaskInterface {
     status: String;
     name: String;
     description: String;
-    storyPoints: Number;
+    story_points: Number;
     days: Number;
     comments?: String;
 }
 
-let items = ref<TaskInterface[]>([
-    // {
-    //     id: 0,
-    //     title: 'Item A',
-    //     status: 'todo',
-    //     name: 'Sample',
-    //     description: 'Maangas',
-    //     storyPoints: 1,
-    //     days: 12,
-    //     comments: 'Nice work'
+let items = ref<TaskInterface[]>([]);
 
-    // },
-    // {
-    //     id: 1,
-    //     title: 'Item B',
-    //     status: 'todo',
-    //     name: 'Sample',
-    //     description: 'Maangas',
-    //     storyPoints: 1,
-    //     days: 12,
-    //     comments: 'Nice work'
-    // },
-    // {
-    //     id: 2,
-    //     title: 'Item C',
-    //     status: 'todo',
-    //     name: 'Sample',
-    //     description: 'Maangas',
-    //     storyPoints: 1,
-    //     days: 12,
-    //     comments: 'Nice work'
-    // },
-]);
-// const authStore = useAuthStore();
+const authStore = useAuthStore();
 
 const listToDo = computed(() => {
     return items.value.filter((item) => item.status === 'todo');
@@ -164,19 +133,16 @@ const onDrop = (evt: any, status: string) => {
 // }
 
 const fetchData = async () => {
-    let t0 = api.defaults.headers.common['Authorization']?.split(' ')[1];
-
-    let t1 = jwtDecode(t0);
-
-    api.get(`/tasks/getTaskAllByEmployeeId/${t1?.sub}`)
+    let employeeId = authStore.getId();
+    api.get(`/tasks/getTaskAllByEmployeeId/${employeeId}`)
         .then(response => {
             let res = response.data.tasks;
-            console.log(res)
+
             items.value = res.map((task: TaskInterface) => ({
                 id: task.id,
                 name: task.name,
                 title: task.title,
-                storyPoints: task.storyPoints,
+                storyPoints: task.story_points,
                 description: task.description,
                 status: task.status
             }));
@@ -190,9 +156,27 @@ const fetchData = async () => {
 
 const showModal = ref(false);
 
-const handleConfirm = () => {
-
+const handleConfirm = (data: { title: string; name: string; description: string; storyPoints: number }) => {
     showModal.value = false;
+
+    const employeeId = authStore.getId();
+    // console.log(data.title, data.name, data.description, employeeId)
+    api.post('/tasks/create', {
+        employee_id: employeeId,
+        title: data.title,
+        name: data.name,
+        description: data.description,
+        story_points: data.storyPoints,
+        status: 'todo',
+        user_type: "Admin",
+    })
+        .then(response => {
+            console.log('Task created successfully, ', response.data);
+            fetchData();
+        })
+        .catch(error => {
+            console.error(error)
+        })
 }
 
 const handleClose = () => {

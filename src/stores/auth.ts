@@ -10,6 +10,7 @@ interface User {
 export const useAuthStore = defineStore('auth', () => {
     const user = ref<User | null>(null);
     const token = ref<string | null>(null);
+    const id = ref<Number | null>(null);
     const isAuthenticated = ref(false);
 
     const setUser = (userData: User | null) => {
@@ -17,20 +18,39 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     const setToken = (authToken: string | null) => {
-        token.value = authToken;
-        isAuthenticated.value = !!authToken;
-
         if (!authToken) {
             return;
         }
+        token.value = authToken;
+        isAuthenticated.value = !!authToken;
         localStorage.setItem("token", authToken);
+    }
+
+    const setId = (Id: Number | null) => {
+        if (!Id) {
+            return;
+        }
+        id.value = Id;
+        localStorage.setItem("id", Id.toString());
     }
 
     const logout = () => {
         user.value = null;
         token.value = null;
         isAuthenticated.value = false;
+        return;
     }
 
-    return { user, token, isAuthenticated, setUser, setToken, logout };
+    const getToken = () => {
+        return localStorage.getItem("token");
+    }
+
+    const getUser = () => {
+        return user.value;
+    }
+
+    const getId = () => {
+        return id.value || localStorage.getItem("id");
+    }
+    return { user, token, isAuthenticated, setUser, setToken, setId, logout, getToken, getUser, getId };
 })

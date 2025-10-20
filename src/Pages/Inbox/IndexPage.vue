@@ -4,11 +4,11 @@
         <div class="flex-grow-1 p-2">
             <div class="container">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5>Settings</h5>
+                    <h5>Inbox</h5>
                 </div>
             </div>
             <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
-
+                
             </div>
         </div>
     </div>

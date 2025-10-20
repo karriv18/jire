@@ -13,7 +13,7 @@
                 </div>
             </div>
         </div>
-        <BaseModalInput :show="showModal" title="Add new Project" @confirm="handleConfirm" @close="handleClose" />
+        <!-- <BaseModalInput :show="showModal" title="Add new Project" @confirm="handleConfirm" @close="handleClose" /> -->
     </div>
 </template>
 <script setup lang="ts">
@@ -21,7 +21,7 @@ import SideBar from '@/components/SideBar.vue';
 import ProjectCard from '@/components/projects/ProjectCard.vue';
 import { computed, onMounted, ref } from 'vue';
 import api from '@/plugins/api';
-import BaseModalInput from '@/components/common/BaseModalInput.vue';
+// import BaseModalInput from '@/components/common/BaseModalInput.vue';
 interface ProjectInterface {
     id: Number;
     title: string;
@@ -42,13 +42,13 @@ const listProjects = computed(() => {
     return projects.value
 })
 
-const handleClose = () => {
-    showModal.value = false;
-}
+// const handleClose = () => {
+//     showModal.value = false;
+// }
 
-const handleConfirm = () => {
-    showModal.value = true;
-}
+// const handleConfirm = () => {
+//     showModal.value = true;
+// }
 const showModal = ref(false);
 const fetchAllProject = () => {
     api.get('/project', {

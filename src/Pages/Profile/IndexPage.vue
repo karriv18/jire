@@ -8,7 +8,7 @@
                 </div>
             </div>
             <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
-
+                
             </div>
         </div>
     </div>

@@ -52,6 +52,8 @@ import BaseHeader from '../components/common/BaseHeader.vue';
 import api from '@/plugins/api';
 // import axios from 'axios';
 import { useAuthStore } from '@/stores/auth';
+
+
 const email = ref("");
 const password = ref("");
 const router = useRouter();
@@ -78,9 +80,10 @@ const submitForm = async () => {
         })
 
         authStore.setUser(data);
-        authStore.setToken(data.access_token);
+        authStore.setToken(data.token);
+        authStore.setId(data.employee_id);
 
-        api.defaults.headers.common['Authorization'] = `Bearer ${data.access_token}`;
+        api.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
 
         router.push('/dashboard');
         return;
