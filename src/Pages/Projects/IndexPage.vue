@@ -24,6 +24,7 @@ import api from '@/plugins/api';
 // import BaseModalInput from '@/components/common/BaseModalInput.vue';
 import CreateProject from '@/components/projects/CreateProject.vue';
 
+
 interface ProjectInterface {
     id?: number;
     status: string;
@@ -31,8 +32,8 @@ interface ProjectInterface {
     title: string;
     is_active: boolean;
     name: string;
-    // start_date: Date; 
-    // expiration_date: Date;
+    start_date: Date; 
+    expiration_date: Date;
 }
 
 
@@ -79,6 +80,8 @@ const handleConfirm = async (data: ProjectInterface) => {
         description: data.description,
         title: data.title,
         is_active: 1,
+        start_date: data.start_date, 
+        expiration_date: data.expiration_date,
     })
         .then(response => {
             console.log(response)

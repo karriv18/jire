@@ -106,7 +106,7 @@ const handleCloseUpdate = () => {
 const handleConfirmUpdate = async (data: TaskInterface) => {
     showModalUpdate.value = false;
     const employeeId = authStore.getId();
-    console.log(data.comments)
+
     await api.put(`tasks/updateTask/${data?.id}`, {
         description: data.description,
         name: data.name,

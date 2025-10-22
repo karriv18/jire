@@ -70,7 +70,14 @@ const props = defineProps<{
     item: ProjectInterface;
 }>();
 
-const close = () => emit("close");
+const close = () => {
+    name.value = "";
+    status.value = "";
+    description.value = "";
+    title.value = "";
+    is_active.value = false;
+    emit("close");
+};
 const confirm = () => {
     emit("confirm", {
         name: name.value ?? "",

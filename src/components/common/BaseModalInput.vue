@@ -65,7 +65,13 @@ const emit = defineEmits<{
     ];
 }>();
 
-const close = () => emit("close");
+const close = () => {
+    title.value = "";
+    name.value = "";
+    description.value = "";
+    storyPoints.value = 0;
+    emit("close")
+};
 
 const confirm = () => {
     emit("confirm", {
