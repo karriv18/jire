@@ -1,43 +1,3 @@
-<script setup lang="ts">
-import { defineProps, defineEmits, ref } from 'vue';
-import BaseInput from '@/components/common/BaseInput.vue';
-
-const props = defineProps<{
-    show: boolean;
-    header?: string;
-    status?: string;
-}>();
-
-
-const emit = defineEmits<{
-    close: [];
-    confirm: [
-        payload: { 
-            title: string; 
-            name: string; 
-            description: string; 
-            storyPoints: number;
-        }
-    ];
-}>();
-
-const close = () => emit("close");
-
-const confirm = () => { 
-    emit("confirm", { 
-        title: title.value, 
-        name: name.value, 
-        description: description.value, 
-        storyPoints: storyPoints.value, 
-    });
-};
-
-const name = ref("");
-const title = ref("");
-const storyPoints = ref(0);
-const description = ref("");
-
-</script>
 <template>
     <div v-if="show" class="modal fade show d-block" tabindex="-1" role="dialog" @click.self="close">
         <div class="modal-dialog">
@@ -77,6 +37,47 @@ const description = ref("");
         </div>
     </div>
 </template>
+<script setup lang="ts">
+import { defineProps, defineEmits, ref } from 'vue';
+import BaseInput from '@/components/common/BaseInput.vue';
+
+const name = ref("");
+const title = ref("");
+const storyPoints = ref(0);
+const description = ref("");
+
+const props = defineProps<{
+    show: boolean;
+    header?: string;
+    status?: string;
+}>();
+
+
+const emit = defineEmits<{
+    close: [];
+    confirm: [
+        payload: {
+            title: string;
+            name: string;
+            description: string;
+            storyPoints: number;
+        }
+    ];
+}>();
+
+const close = () => emit("close");
+
+const confirm = () => {
+    emit("confirm", {
+        title: title.value,
+        name: name.value,
+        description: description.value,
+        storyPoints: storyPoints.value,
+    });
+};
+
+
+</script>
 <style scoped>
 .modal {
     background-color: rgba(0, 0, 0, 0.5);

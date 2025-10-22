@@ -1,5 +1,5 @@
 <template>
-    <div class="card-body">
+    <div class="card-body " @click="emit('viewDetails', props.item)">
         <div class="d-flex flex-row justify-content-between align-items-center">
             <h5 class="card-title">{{ props.item.title }}</h5>
             <p class="card-text">{{ props.item.storyPoints }}</p>
@@ -8,11 +8,9 @@
     </div>
 </template>
 <script setup lang="ts">
-import { onMounted, defineProps } from 'vue';
+import { defineProps, defineEmits } from 'vue';
 
-onMounted(() => {
-    
-})
+const emit = defineEmits(['viewDetails']);
 
 interface TaskInterface {
     id: Number;
@@ -25,6 +23,6 @@ interface TaskInterface {
     comments?: String;
 }
 const props = defineProps<{
-    item: TaskInterface, 
+    item: TaskInterface,
 }>();
 </script>

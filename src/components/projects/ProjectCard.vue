@@ -3,7 +3,15 @@
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h6>{{ props.header }}</h6>
-                <span class="badge bg-secondary">{{ props.status }}</span>
+                <div class="d-flex jsutify-content-between align-items-center gap-2">
+                    <span class="badge bg-secondary">{{ props.status }}</span>
+                    <button class="border-0 dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Create sprint</a></li>
+                    </ul>
+                </div>
             </div>
             <div class="card-body">
                 <h5 class="card-title">{{ props.title }}</h5>

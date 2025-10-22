@@ -18,7 +18,7 @@
                                 class="border-0 bg-white rounded p-0 mb-2">+</button>
                             <div class="drag-el card" v-for="item in listToDo" :key="item.id" draggable="true"
                                 @dragstart="startDrag($event, item)">
-                                <TaskCard :item="item" />
+                                <TaskCard @viewDetails="showTask" :item="item" />
                             </div>
                         </div>
 
@@ -32,7 +32,7 @@
                                 class="border-0 bg-white rounded p-0 mb-2">+</button>
                             <div class="drag-el card" v-for="item in listInProgress" :key="item.id" draggable="true"
                                 @dragstart="startDrag($event, item)">
-                                <TaskCard :item="item" />
+                                <TaskCard @viewDetails="showTask" :item="item" />
                             </div>
                         </div>
 
@@ -46,17 +46,18 @@
                                 class="border-0 bg-white rounded p-0 mb-2">+</button>
                             <div class="drag-el card" v-for="item in listDone" :key="item.id" draggable="true"
                                 @dragstart="startDrag($event, item)">
-                                <TaskCard :item="item" />
+                                <TaskCard @viewDetails="showTask" :item="item" />
                             </div>
                         </div>
                         <BaseModalInput :show="showModal" header="Form Task" @confirm="handleConfirm"
                             @close="handleClose" />
+                        <BaseModalUpdate :task="selectedTask" :show="showModalUpdate" header="Update task"
+                            @confirm="handleConfirmUpdate" @close="handleCloseUpdate" />
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
 </template>
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
@@ -66,6 +67,7 @@ import { useAuthStore } from '@/stores/auth';
 // import router from '@/router';
 // import jwtDecode from 'jwt-decode';
 import BaseModalInput from '@/components/common/BaseModalInput.vue';
+import BaseModalUpdate from '@/components/common/BaseModalUpdate.vue';
 import TaskCard from '@/components/tasks/TaskCard.vue';
 onMounted(() => {
     // isValidToken();
@@ -73,23 +75,60 @@ onMounted(() => {
 });
 
 interface TaskInterface {
-    id: Number;
-    title: String;
-    status: String;
-    name: String;
-    description: String;
-    story_points: Number;
-    days: Number;
-    comments?: String;
+    id: number;
+    title?: string;
+    status: string;
+    name: string;
+    storyPoints: number;
+    description: string;
+    comments?: string;
+    user_type?: string;
+    employee_id?: number;
 }
 
-let items = ref<TaskInterface[]>([]);
 
 const authStore = useAuthStore();
 
-const listToDo = computed(() => {
-    return items.value.filter((item) => item.status === 'todo');
+const showModal = ref(false);
+const showModalUpdate = ref(false);
+
+let items = ref<TaskInterface[]>([]);
+const selectedTask = ref<TaskInterface | null>(null);
+
+const handleClose = () => {
+    showModal.value = false;
 }
+
+const handleCloseUpdate = () => {
+    showModalUpdate.value = false;
+}
+
+const handleConfirmUpdate = async (data: TaskInterface) => {
+    showModalUpdate.value = false;
+    const employeeId = authStore.getId();
+    console.log(data.comments)
+    await api.put(`tasks/updateTask/${data?.id}`, {
+        description: data.description,
+        name: data.name,
+        status: data.status,
+        story_points: data.storyPoints,
+        employee_id: employeeId,
+        title: data.title,
+        user_type: 'Admin',
+        comments: data.comments,
+    })
+        .then(response => {
+            console.log(response)
+        })
+        .catch(error => {
+            console.log(error)
+        })
+    await fetchData();
+
+}
+
+const listToDo = computed(() =>
+    items.value.filter((item) => item.status === 'todo')
 )
 
 const listInProgress = computed(() =>
@@ -131,36 +170,15 @@ const onDrop = (evt: any, status: string) => {
 //     if (!token) router.push("/");
 
 // }
-
-const fetchData = async () => {
-    let employeeId = authStore.getId();
-    api.get(`/tasks/getTaskAllByEmployeeId/${employeeId}`)
-        .then(response => {
-            let res = response.data.tasks;
-
-            items.value = res.map((task: TaskInterface) => ({
-                id: task.id,
-                name: task.name,
-                title: task.title,
-                storyPoints: task.story_points,
-                description: task.description,
-                status: task.status
-            }));
-        })
-        .catch(error => {
-            error = "Error fetching data: " + error.message;
-            console.log("Error fetch data: " + error);
-        })
+const showTask = (item: TaskInterface) => {
+    showModalUpdate.value = true;
+    selectedTask.value = item;
 }
-
-
-const showModal = ref(false);
 
 const handleConfirm = (data: { title: string; name: string; description: string; storyPoints: number }) => {
     showModal.value = false;
 
     const employeeId = authStore.getId();
-    // console.log(data.title, data.name, data.description, employeeId)
     api.post('/tasks/create', {
         employee_id: employeeId,
         title: data.title,
@@ -179,10 +197,29 @@ const handleConfirm = (data: { title: string; name: string; description: string;
         })
 }
 
-const handleClose = () => {
-    showModal.value = false;
+const fetchData = async () => {
+    let employeeId = authStore.getId();
+    api.get(`/tasks/getTaskAllByEmployeeId/${employeeId}`)
+        .then(response => {
+            let res = response.data.tasks;
 
+            items.value = res.map((task: TaskInterface) => ({
+                id: task.id,
+                name: task.name,
+                title: task.title,
+                storyPoints: task.story_points,
+                description: task.description,
+                status: task.status,
+                comments: task.comments
+            }));
+        })
+        .catch(error => {
+            error = "Error fetching data: " + error.message;
+            console.log("Error fetch data: " + error);
+        })
 }
+
+
 </script>
 <style scoped>
 .drop-zone {

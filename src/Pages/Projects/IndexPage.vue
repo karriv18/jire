@@ -13,7 +13,7 @@
                 </div>
             </div>
         </div>
-        <!-- <BaseModalInput :show="showModal" title="Add new Project" @confirm="handleConfirm" @close="handleClose" /> -->
+        <CreateProject :show="showModal" header="Create Project" @confirm="handleConfirm" @close="handleClose" />
     </div>
 </template>
 <script setup lang="ts">
@@ -22,14 +22,19 @@ import ProjectCard from '@/components/projects/ProjectCard.vue';
 import { computed, onMounted, ref } from 'vue';
 import api from '@/plugins/api';
 // import BaseModalInput from '@/components/common/BaseModalInput.vue';
+import CreateProject from '@/components/projects/CreateProject.vue';
+
 interface ProjectInterface {
-    id: Number;
-    title: string;
-    name: string;
+    id?: number;
     status: string;
-    isActive: boolean;
     description: string;
+    title: string;
+    is_active: boolean;
+    name: string;
+    // start_date: Date; 
+    // expiration_date: Date;
 }
+
 
 onMounted(() => {
     fetchAllProject();
@@ -42,13 +47,7 @@ const listProjects = computed(() => {
     return projects.value
 })
 
-// const handleClose = () => {
-//     showModal.value = false;
-// }
 
-// const handleConfirm = () => {
-//     showModal.value = true;
-// }
 const showModal = ref(false);
 const fetchAllProject = () => {
     api.get('/project', {
@@ -61,7 +60,7 @@ const fetchAllProject = () => {
                 name: project.name,
                 title: project.title,
                 description: project.description,
-                isActive: project.isActive,
+                isActive: project.is_active,
                 status: project.status.toUpperCase(),
             }))
 
@@ -69,5 +68,30 @@ const fetchAllProject = () => {
         .catch(error => {
             console.error(error)
         })
+}
+
+const handleConfirm = async (data: ProjectInterface) => {
+    showModal.value = false;
+
+    await api.post('/project/addProject', {
+        name: data.name,
+        status: 'todo',
+        description: data.description,
+        title: data.title,
+        is_active: 1,
+    })
+        .then(response => {
+            console.log(response)
+        })
+        .catch(error => {
+            console.log(error)
+        })
+    await fetchAllProject();
+    
+}
+
+const handleClose = () => {
+    console.log("Close")
+    showModal.value = false;
 }
 </script>
