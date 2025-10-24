@@ -21,7 +21,6 @@ import SideBar from '@/components/SideBar.vue';
 import ProjectCard from '@/components/projects/ProjectCard.vue';
 import { computed, onMounted, ref } from 'vue';
 import api from '@/plugins/api';
-// import BaseModalInput from '@/components/common/BaseModalInput.vue';
 import CreateProject from '@/components/projects/CreateProject.vue';
 
 
@@ -32,7 +31,7 @@ interface ProjectInterface {
     title: string;
     is_active: boolean;
     name: string;
-    start_date: Date; 
+    start_date: Date;
     expiration_date: Date;
 }
 
@@ -73,7 +72,7 @@ const fetchAllProject = () => {
 
 const handleConfirm = async (data: ProjectInterface) => {
     showModal.value = false;
-
+    console.log(data)
     await api.post('/project/addProject', {
         name: data.name,
         status: 'todo',
@@ -90,11 +89,10 @@ const handleConfirm = async (data: ProjectInterface) => {
             console.log(error)
         })
     await fetchAllProject();
-    
+
 }
 
 const handleClose = () => {
-    console.log("Close")
     showModal.value = false;
 }
 </script>

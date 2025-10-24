@@ -24,10 +24,10 @@
                         </div>
                     </div>
                     <div class="d-flex flex-colum justify-content-start align-items-start mb-3">
-                        <BaseDateInput label="Start Date" v-model="startDate" />
+                        <BaseDateInput label="Start Date" v-model="start_date" />
                     </div>
                     <div class="d-flex flex-colum justify-content-start align-items-start mb-3">
-                        <BaseDateInput label="End Date" v-model="endDate" />
+                        <BaseDateInput label="End Date" v-model="expiration_date" />
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -50,6 +50,8 @@ interface ProjectInterface {
     title: string;
     is_active: boolean;
     name: string;
+    start_date: string;
+    expiration_date: string;
 }
 
 const name = ref("");
@@ -57,7 +59,8 @@ const status = ref("");
 const description = ref("");
 const title = ref("");
 const is_active = ref(false);
-
+const start_date = ref("");
+const expiration_date = ref("");
 
 const emit = defineEmits<{
     close: [];
@@ -85,11 +88,11 @@ const confirm = () => {
         description: description.value ?? "",
         title: title.value ?? "",
         is_active: is_active.value ?? false,
+        start_date: start_date.value.toString() ?? null,
+        expiration_date: expiration_date.value.toString() ?? null,
     })
 };
 
-const startDate = new Date();
-const endDate = new Date();
 
 
 </script>

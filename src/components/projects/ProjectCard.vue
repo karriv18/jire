@@ -1,5 +1,5 @@
 <template>
-    <div class="w-25">
+    <div class="w-25 project-card">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h6>{{ props.header }}</h6>
@@ -30,3 +30,9 @@ const props = defineProps<{
     description: string;
 }>();
 </script>
+
+<style scoped>
+.project-card {
+    cursor: pointer;
+}
+</style>
