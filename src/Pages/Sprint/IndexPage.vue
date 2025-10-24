@@ -5,19 +5,59 @@
             <div class="container">
                 <div class="d-flex justify-content-between align-items-center">
                     <h5>Sprint</h5>
-                    <button class="btn btn-dark" @click="showModal = true">+</button>
                 </div>
             </div>
-            <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
-                
+            <div class="bg-white p-2 d-flex flex-wrap gap-2 justify-content-center align-items-center">
+                <SprintCard v-for="sprint in listSprint" :key="sprint.id" :sprint="sprint" />
             </div>
         </div>
     </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, onMounted, computed } from 'vue';
+import SprintCard from '@/components/sprint/SprintCard.vue';
 import SideBar from '@/components/SideBar.vue';
+import api from '@/plugins/api';
 
-const showModal = ref(false); 
+interface SprintInterface {
+    id?: number;
+    name: string;
+    description: string;
+    title: string;
+    is_active: boolean;
+    start_date: string;
+    expiration_date: string;
+    status: string;
+}
 
+onMounted(() => {
+    fetchAllSprint();
+})
+
+const sprints = ref<SprintInterface[]>([]);
+
+
+const listSprint = computed(() => {
+    return sprints.value;
+})
+const fetchAllSprint = async () => {
+    await api.get('/sprint', {})
+        .then(response => {
+            let res = response.data;
+
+            sprints.value = res.map((sprint: SprintInterface) => ({
+                id: sprint.id,
+                name: sprint.name,
+                title: sprint.title,
+                description: sprint.description,
+                isActive: sprint.is_active,
+                status: sprint.status.toUpperCase(),
+                start_date: sprint.start_date,
+                expiration_date: sprint.expiration_date,
+            }));
+        })
+        .catch(error => {
+            console.error(error)
+        })
+}
 </script>

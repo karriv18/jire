@@ -79,8 +79,11 @@ const close = () => {
     description.value = "";
     title.value = "";
     is_active.value = false;
+    start_date.value = "";
+    expiration_date.value = "";
     emit("close");
 };
+
 const confirm = () => {
     emit("confirm", {
         name: name.value ?? "",

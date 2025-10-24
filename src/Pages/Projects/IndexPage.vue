@@ -78,7 +78,7 @@ const fetchAllProject = () => {
 
 const handleConfirm = async (data: ProjectInterface) => {
     showModal.value = false;
-    console.log(data)
+
     await api.post('/project/addProject', {
         name: data.name,
         status: 'todo',
