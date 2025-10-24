@@ -9,11 +9,14 @@
                 </div>
                 <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
                     <ProjectCard v-for="project in listProjects" :key="project.id" header="Featured"
-                        :status="project.status" :title="project.title" :description="project.description" />
+                        :status="project.status" :title="project.title" :description="project.description"
+                        @click="showSprintModal = true, projectId = project?.id" />
                 </div>
             </div>
         </div>
         <CreateProject :show="showModal" header="Create Project" @confirm="handleConfirm" @close="handleClose" />
+        <CreateProject :show="showSprintModal" header="Create Sprint" @confirm="handleConfirmSprint"
+            @close="handleCloseSprint" />
     </div>
 </template>
 <script setup lang="ts">
@@ -49,6 +52,9 @@ const listProjects = computed(() => {
 
 
 const showModal = ref(false);
+const showSprintModal = ref(false);
+const projectId = ref(0);
+
 const fetchAllProject = () => {
     api.get('/project', {
     })
@@ -79,7 +85,7 @@ const handleConfirm = async (data: ProjectInterface) => {
         description: data.description,
         title: data.title,
         is_active: 1,
-        start_date: data.start_date, 
+        start_date: data.start_date,
         expiration_date: data.expiration_date,
     })
         .then(response => {
@@ -94,5 +100,15 @@ const handleConfirm = async (data: ProjectInterface) => {
 
 const handleClose = () => {
     showModal.value = false;
+}
+
+const handleConfirmSprint = async (data) => {
+    console.log(projectId.value, data);
+    showSprintModal.value = false;
+    
+}
+const handleCloseSprint = () => {
+    showSprintModal.value = false;
+    console.log("close")
 }
 </script>

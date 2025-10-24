@@ -9,7 +9,13 @@
                         aria-expanded="false">
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Create sprint</a></li>
+                        <li>
+                            <button class="border-0 w-100 bg-transparent" @click="props.onClick">
+                                <a class="dropdown-item" href="#">
+                                    Create sprint
+                                </a>
+                            </button>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -23,11 +29,19 @@
 <script setup lang="ts">
 import { defineProps } from 'vue';
 
+// interface SprintInterface{ 
+//     header: string; 
+//     status: string; 
+//     title: string; 
+//     description: string; 
+// }
+
 const props = defineProps<{
     header: string;
     status: string;
     title: string;
     description: string;
+    onClick: () => void;
 }>();
 </script>
 
