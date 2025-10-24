@@ -4,7 +4,7 @@
             <div class="d-flex flex-column justify-content-center align-items-start">
                 <h2 class="navbar-brand" href="#">{{ props.sprint.title }}</h2>
                 <div class="d-flex flex-row justify-content-center align-items-center gap-2">
-                    <p class="">{{ props.sprint.title }}</p>
+                    <p class="">{{ props.sprint.description }}</p>
                     <p class="badge text-bg-secondary">{{ props.sprint.status }}</p>
                     <p class="badge text text-danger border border-secondary">Completed</p>
                 </div>
