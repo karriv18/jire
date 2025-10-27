@@ -9,10 +9,11 @@
             </div>
             <div class="bg-white p-2 d-flex flex-wrap gap-2 justify-content-center align-items-center">
                 <SprintCard v-for="sprint in listSprint" :key="sprint.id" :sprint="sprint"
-                    @click="getTasksFromSprint(sprint.id), projectId = sprint.id" @edit="handleEditSprint" />
+                    @click="getTasksFromSprint(sprint.id), projectId = sprint.id" @edit="handleEditSprint(sprint)" />
             </div>
         </div>
-        <UpdateSprint :item="selectedSprint" :show="showUpdateSprint" header="Edit Sprint" @close="handleCloseSprint" />
+        <UpdateSprint :item="selectedSprint" :show="showUpdateSprint" header="Edit Sprint"
+            @confirm="handleConfirmUpdate" @close="handleCloseSprint" />
     </div>
 </template>
 <script setup lang="ts">
@@ -25,13 +26,13 @@ import UpdateSprint from '@/components/sprint/UpdateSprint.vue';
 
 interface SprintInterface {
     id?: number;
-    name: string;
+    status: string;
     description: string;
     title: string;
     is_active: boolean;
+    name: string;
     start_date: string;
     expiration_date: string;
-    status: string;
 }
 
 const projectId = ref(0);
@@ -44,11 +45,12 @@ const sprints = ref<SprintInterface[]>([]);
 
 const showUpdateSprint = ref(false);
 
-const selectedSprint = ref<SprintInterface | null>();
+const selectedSprint = ref<SprintInterface>();
 
 const listSprint = computed(() => {
     return sprints.value;
 })
+
 const fetchAllSprint = async () => {
     await api.get('/sprint', {})
         .then(response => {
@@ -74,10 +76,29 @@ const getTasksFromSprint = (id: number) => {
     router.push(`/task/${id}`);
 }
 
+const handleConfirmUpdate = async (data: SprintInterface) => {
+    console.log(data.id)
+
+    await api.put(`/sprint/updateSprint/${data?.id}`, {
+        description: data.description,
+        name: data.name,
+        status: data.status,
+        title: data.title,
+        is_active: data.is_active,
+        start_date: data.start_date,
+        expiration_date: data.expiration_date,
+    })
+        .then(response => {
+            console.log(response);
+        })
+        .catch(error => {
+            console.error(error)
+        })
+}
+
 const handleEditSprint = (item: SprintInterface) => {
-    console.log(item)
-    selectedSprint.value = item;
-    showUpdateSprint.value = true
+    showUpdateSprint.value = true;
+    selectedSprint.value = { ...item };
 }
 
 const handleCloseSprint = () => {

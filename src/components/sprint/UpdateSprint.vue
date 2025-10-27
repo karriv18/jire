@@ -71,7 +71,6 @@ const is_active = ref(props.item?.is_active);
 const start_date = ref(props.item?.start_date);
 const expiration_date = ref(props.item?.expiration_date);
 
-console.log(name.value)
 const emit = defineEmits<{
     close: [];
     confirm: [payload: SprintInterface];
@@ -119,7 +118,8 @@ watch(
             start_date.value = newItem.start_date;
             expiration_date.value = newItem.expiration_date;
         }
-    }
+    },
+    { immediate: true }
 )
 </script>
 <style scoped>
