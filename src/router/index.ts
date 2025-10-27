@@ -14,7 +14,7 @@ import Settings from "@/Pages/Inbox/IndexPage.vue";
 const routes = [
     { path: '/', component: Login },
     { path: '/login', component: Login },
-    { path: '/task', component: TaskPage },
+    { path: '/task/:sprint_id?', component: TaskPage },
     { path: '/signup', component: SignUp },
     { path: '/dashboard', component: DashBoard },
     { path: '/create-task', component: CreateTask },

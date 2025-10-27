@@ -7,10 +7,14 @@
                 <h5>Dashboard</h5>
                 <div class="container mb-2">
                     <div class="row gap-2">
-                        <DashboardCard title="Total Project" :value="24" description="Increased from last month" />
-                        <DashboardCard title="Incoming Project" :value="2" description="Increased from last month" />
-                        <DashboardCard title="Running Project" :value="12" description="Increased from last month" />
-                        <DashboardCard title="Ended Project" :value="10" description="Increased from last month" />
+                        <DashboardCard title="Total Project" :value="totalProjects"
+                            description="Increased from last month" />
+                        <DashboardCard title="Total Sprint" :value="totalSprints"
+                            description="Increased from last month" />
+                        <DashboardCard title="Total Tasks" :value="totalTasks"
+                            description="Increased from last month" />
+                        <DashboardCard title="Total Users" :value="totalUsers"
+                            description="Increased from last month" />
                     </div>
                 </div>
                 <div class="container mb-2">
@@ -33,6 +37,8 @@
 <script setup lang="ts">
 import SideBar from '@/components/SideBar.vue';
 import NavBar from '@/components/NavBar.vue';
+import api from '@/plugins/api';
+
 import { ref, onMounted } from "vue";
 import {
     Chart,
@@ -54,6 +60,11 @@ import { useAuthStore } from '@/stores/auth';
 
 onMounted(() => {
     getToken();
+    setPieChart();
+    setBarChart();
+    setDoughNutChart();
+    setLineChart();
+    getDashboardTotal();
 });
 const authStore = useAuthStore();
 
@@ -61,6 +72,12 @@ const getToken = () => {
     console.log(authStore.getToken())
     console.log(authStore.getId())
 }
+
+let totalProjects = ref(0);
+let totalUsers = ref(0);
+let totalSprints = ref(0);
+let totalTasks = ref(0);
+
 Chart.register(PieController, ArcElement, Tooltip, Legend, Title, BarController, BarElement, LineController, LineElement, LinearScale, CategoryScale, PointElement);
 
 const pieChart = ref<HTMLCanvasElement | null>(null);
@@ -261,12 +278,25 @@ const setLineChart = () => {
         },
     })
 }
-onMounted(() => {
-    setPieChart();
-    setBarChart();
-    setDoughNutChart();
-    setLineChart();
-});
+
+
+const getDashboardTotal = async () => {
+    try {
+        const res = await api.get('/dashboard/index');
+        const data = res.data;
+
+        totalProjects.value = data.projects;
+        totalUsers.value = data.users;
+        totalSprints.value = data.sprints;
+        totalTasks.value = data.tasks;
+
+        return res.data;
+    }
+    catch (err) {
+        console.error(err)
+    }
+
+}
 </script>
 
 <style scoped></style>

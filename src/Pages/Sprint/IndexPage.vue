@@ -19,7 +19,7 @@ import { ref, onMounted, computed } from 'vue';
 import SprintCard from '@/components/sprint/SprintCard.vue';
 import SideBar from '@/components/SideBar.vue';
 import api from '@/plugins/api';
-
+import router from '@/router';
 interface SprintInterface {
     id?: number;
     name: string;
@@ -65,6 +65,6 @@ const fetchAllSprint = async () => {
 }
 
 const getTasksFromSprint = (id: number) => {
-    console.log(id);
+    router.push(`/task/${id}`);
 }
 </script>

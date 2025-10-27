@@ -69,6 +69,7 @@ import { useAuthStore } from '@/stores/auth';
 import BaseModalInput from '@/components/common/BaseModalInput.vue';
 import BaseModalUpdate from '@/components/common/BaseModalUpdate.vue';
 import TaskCard from '@/components/tasks/TaskCard.vue';
+import { useRoute } from 'vue-router';
 onMounted(() => {
     // isValidToken();
     fetchData();
@@ -88,10 +89,11 @@ interface TaskInterface {
 
 
 const authStore = useAuthStore();
-
+const route = useRoute();
 const showModal = ref(false);
 const showModalUpdate = ref(false);
 
+const sprintId = route.params.sprint_id;
 let items = ref<TaskInterface[]>([]);
 const selectedTask = ref<TaskInterface | null>(null);
 
@@ -187,6 +189,7 @@ const handleConfirm = (data: { title: string; name: string; description: string;
         story_points: data.storyPoints,
         status: 'todo',
         user_type: "Admin",
+        sprint_id: sprintId, 
     })
         .then(response => {
             console.log('Task created successfully, ', response.data);
@@ -199,7 +202,11 @@ const handleConfirm = (data: { title: string; name: string; description: string;
 
 const fetchData = async () => {
     let employeeId = authStore.getId();
-    api.get(`/tasks/getTaskAllByEmployeeId/${employeeId}`)
+
+    api.post('/tasks/getTasksBySprint', {
+        employee_id: employeeId,
+        sprint_id: sprintId
+    })
         .then(response => {
             let res = response.data.tasks;
 
@@ -219,7 +226,9 @@ const fetchData = async () => {
         })
 }
 
-
+// const props = defineProps<{
+//     sprint_id?: number;
+// }>();
 </script>
 <style scoped>
 .drop-zone {
