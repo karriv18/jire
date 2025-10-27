@@ -45,6 +45,7 @@ import BaseInput from '../common/BaseInput.vue';
 import BaseDateInput from '../common/BaseDateInput.vue';
 
 interface ProjectInterface {
+    id?: number;
     status: string;
     description: string;
     title: string;
@@ -93,7 +94,14 @@ const confirm = () => {
         is_active: is_active.value ?? false,
         start_date: start_date.value.toString() ?? null,
         expiration_date: expiration_date.value.toString() ?? null,
-    })
+    });
+    name.value = "";
+    status.value = "";
+    description.value = "";
+    title.value = "";
+    is_active.value = false;
+    start_date.value = "";
+    expiration_date.value = "";
 };
 
 

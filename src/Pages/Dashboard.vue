@@ -49,7 +49,7 @@ import {
     Legend,
     Title
 } from "chart.js";
-import DashboardCard from '@/components/DashboardCard.vue';
+import DashboardCard from '@/components/DashBoardCard.vue';
 import { useAuthStore } from '@/stores/auth';
 
 onMounted(() => {

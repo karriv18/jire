@@ -102,11 +102,27 @@ const handleClose = () => {
     showModal.value = false;
 }
 
-const handleConfirmSprint = async (data) => {
-    console.log(projectId.value, data);
+const handleConfirmSprint = async (data: ProjectInterface) => {
     showSprintModal.value = false;
-    
+
+    api.post('/sprint/addSprint', {
+        name: data.name,
+        status: 'todo',
+        description: data.description,
+        title: data.title,
+        is_active: 1,
+        start_date: data.start_date,
+        expiration_date: data.expiration_date,
+        project_id: projectId.value
+    })
+        .then(response => {
+            console.log(response);
+        })
+        .catch(error => {
+            console.error(error);
+        })
 }
+
 const handleCloseSprint = () => {
     showSprintModal.value = false;
     console.log("close")

@@ -1,12 +1,11 @@
 <template>
-    <nav class="navbar bg-light border w-100 rounded">
-        <div class="container">
+    <nav class="navbar bg-light border w-100 rounded" @click="props.onClick">
+        <div class="container d-flex flex-row align-items-center justify-content-between flex-fill">
             <div class="d-flex flex-column justify-content-center align-items-start w-25">
-                <h2 class="navbar-brand" href="#">{{ props.sprint.title }}</h2>
+                <p class="navbar-brand" href="#">{{ props.sprint.title }}</p>
                 <div class="d-flex flex-row justify-content-center align-items-center gap-2">
                     <p class="">{{ props.sprint.description }}</p>
                     <p class="badge text-bg-secondary">{{ props.sprint.status }}</p>
-                    <p class="badge text text-danger border border-secondary">Completed</p>
                 </div>
             </div>
             <div class="d-flex flex-column justify-content-center align-items-center w-25">
@@ -17,17 +16,24 @@
                 <p class="fw-bold">Expiration Date</p>
                 <p><i class="bi bi-calendar"></i> {{ props.sprint.expiration_date }}</p>
             </div>
-            <div class="d-flex align-items-center justify-content-center align-items-center w-25">
-                <button class="border-0 p-2 bg-transparent">
-                    <i class="bi bi-pencil-square"></i>
-                </button>
-                <button class="border-0 p-2 bg-transparent">
-                    <i class="bi bi-eyeglasses"></i>
-                </button>
-                <button class="border-0 p-2 bg-transparent">
-                    <i class="bi bi-trash-fill"></i>
-                </button>
+            <div class="d-flex flex-column align-items-center justify-content-center w-25 flex-fill">
+                <div class="d-flex flex-row justify-content-center align-items-start w-full gap-2">
+                    <p class="fw-bold">Actions</p>
+                </div>
+                <div class="d-flex align-items-center justify-content-center align-items-center w-25 gap-2">
+                    <button class="d-flex flex-row gap-2 border rounded  p-2 bg-warning">
+                        <i class="bi bi-pencil-square"></i> Edit
+                    </button>
+                    <button class="d-flex flex-row gap-2 border rounded p-2 btn btn-primary text-light">
+                        <i class="bi bi-eye"></i>
+                        View
+                    </button>
+                    <button class="d-flex flex-row gap-2  p-2 btn btn-outline-danger">
+                        <i class="bi bi-trash-fill"></i> Delete
+                    </button>
+                </div>
             </div>
+
         </div>
     </nav>
 </template>
@@ -46,6 +52,11 @@ interface SprintInterface {
 
 const props = defineProps<{
     sprint: SprintInterface;
+    onClick: () => void
 }>();
 </script>
-<style scoped></style>
+<style scoped>
+nav {
+    cursor: pointer;
+}
+</style>

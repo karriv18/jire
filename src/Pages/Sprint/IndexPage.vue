@@ -8,7 +8,8 @@
                 </div>
             </div>
             <div class="bg-white p-2 d-flex flex-wrap gap-2 justify-content-center align-items-center">
-                <SprintCard v-for="sprint in listSprint" :key="sprint.id" :sprint="sprint" />
+                <SprintCard v-for="sprint in listSprint" :key="sprint.id" :sprint="sprint"
+                    @click="getTasksFromSprint(sprint.id), projectId = sprint.id" />
             </div>
         </div>
     </div>
@@ -29,6 +30,8 @@ interface SprintInterface {
     expiration_date: string;
     status: string;
 }
+
+const projectId = ref(0);
 
 onMounted(() => {
     fetchAllSprint();
@@ -59,5 +62,9 @@ const fetchAllSprint = async () => {
         .catch(error => {
             console.error(error)
         })
+}
+
+const getTasksFromSprint = (id: number) => {
+    console.log(id);
 }
 </script>
