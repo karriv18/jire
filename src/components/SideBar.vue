@@ -1,6 +1,7 @@
 <template>
   <aside class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark gap-2" style="width: 250px; min-height: 100vh;">
-    <button @click="goToTask" class="bg-transparent border-0  mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+    <button @click="goToDashboard"
+      class="bg-transparent border-0  mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
       <span class="fs-4 fw-bold">Jirac.io</span>
     </button>
     <ul class="nav nav-pills flex-column mb-auto">
@@ -55,8 +56,7 @@
       <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
         <li>
           <a class="dropdown-item" href="#">
-            <button @click="goToSettings"
-              class="bg-transparent text-light p-0 border-0">
+            <button @click="goToSettings" class="bg-transparent text-light p-0 border-0">
               Settings
             </button>
           </a>

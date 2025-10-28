@@ -41,7 +41,7 @@ onMounted(() => {
     fetchAllSprint();
 })
 
-const sprints = ref<SprintInterface[]>([]);
+let sprints = ref<SprintInterface[]>([]);
 
 const showUpdateSprint = ref(false);
 
@@ -77,7 +77,7 @@ const getTasksFromSprint = (id: number) => {
 }
 
 const handleConfirmUpdate = async (data: SprintInterface) => {
-    console.log(data.id)
+    showUpdateSprint.value = false;
 
     await api.put(`/sprint/updateSprint/${data?.id}`, {
         description: data.description,
@@ -94,11 +94,12 @@ const handleConfirmUpdate = async (data: SprintInterface) => {
         .catch(error => {
             console.error(error)
         })
+    fetchAllSprint();
 }
 
 const handleEditSprint = (item: SprintInterface) => {
-    showUpdateSprint.value = true;
     selectedSprint.value = { ...item };
+    showUpdateSprint.value = true;
 }
 
 const handleCloseSprint = () => {

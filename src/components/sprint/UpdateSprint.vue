@@ -57,10 +57,15 @@ interface SprintInterface {
     expiration_date: string;
 }
 
+const emit = defineEmits<{
+    close: [];
+    confirm: [payload: SprintInterface];
+}>();
+
 const props = defineProps<{
     show: boolean;
     header?: string;
-    item: SprintInterface;
+    item: Partial<SprintInterface> | null;
 }>();
 
 const name = ref(props.item?.name);
@@ -71,10 +76,6 @@ const is_active = ref(props.item?.is_active);
 const start_date = ref(props.item?.start_date);
 const expiration_date = ref(props.item?.expiration_date);
 
-const emit = defineEmits<{
-    close: [];
-    confirm: [payload: SprintInterface];
-}>();
 
 const close = () => {
     name.value = "";
@@ -89,6 +90,7 @@ const close = () => {
 
 const confirm = () => {
     emit("confirm", {
+        id: props.item.id ?? 0,
         name: name.value ?? "",
         status: status.value ?? "",
         description: description.value ?? "",
