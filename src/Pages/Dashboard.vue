@@ -77,6 +77,9 @@ let totalProjects = ref(0);
 let totalUsers = ref(0);
 let totalSprints = ref(0);
 let totalTasks = ref(0);
+let todo = ref(0);
+let in_progress = ref(0);
+let done = ref(0);
 
 Chart.register(PieController, ArcElement, Tooltip, Legend, Title, BarController, BarElement, LineController, LineElement, LinearScale, CategoryScale, PointElement);
 
@@ -100,7 +103,7 @@ const setPieChart = () => {
             datasets: [
                 {
                     label: "Sample Data",
-                    data: [540, 325, 702],
+                    data: [todo.value, in_progress.value, done.value],
                     backgroundColor: [
                         "#0dcaf0", // Bootstrap cyan
                         "#fd7e14", // Bootstrap orange
@@ -147,7 +150,7 @@ const setBarChart = () => {
             datasets: [
                 {
                     label: "Sample Data",
-                    data: [540, 325, 702],
+                    data: [todo.value, in_progress.value, done.value],
                     backgroundColor: [
                         "#0dcaf0", // Bootstrap cyan
                         "#fd7e14", // Bootstrap orange
@@ -285,7 +288,11 @@ const getDashboardTotal = async () => {
         const res = await api.get('/dashboard/index');
         const data = res.data;
 
-        totalProjects.value = data.projects;
+        totalProjects.value = data.projects.totalProjects;
+        todo.value = data.projects.todo;
+        done.value = data.projects.done;
+        in_progress.value = data.projects.in_progress;
+
         totalUsers.value = data.users;
         totalSprints.value = data.sprints;
         totalTasks.value = data.tasks;
