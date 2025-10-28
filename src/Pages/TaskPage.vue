@@ -226,9 +226,6 @@ const fetchData = async () => {
         })
 }
 
-// const props = defineProps<{
-//     sprint_id?: number;
-// }>();
 </script>
 <style scoped>
 .drop-zone {

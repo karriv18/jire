@@ -10,7 +10,7 @@
             <div class="bg-white p-2 d-flex flex-wrap gap-2 justify-content-center align-items-center">
                 <SprintCard v-for="sprint in listSprint" :key="sprint.id" :sprint="sprint"
                     @click="getTasksFromSprint(sprint.id), projectId = sprint.id" @edit="handleEditSprint(sprint)"
-                    @view="handleViewSprint(sprint)" />
+                    @view="handleViewSprint(sprint)" @delete="handleDeleteSprint(sprint.id)" />
             </div>
         </div>
         <UpdateSprint :item="selectedSprint" :show="showUpdateSprint" header="Edit Sprint"
@@ -120,5 +120,27 @@ const handleViewSprint = async (item: SprintInterface) => {
 const hanleCloseSprint = async () => {
     showViewSprint.value = false;
 
+}
+
+const handleDeleteSprint = async (id: number) => {
+
+    let isDelete = confirm('Are you sure to delete this sprint? ');
+    if (!isDelete) {
+        return;
+    }
+
+    console.log(isDelete)
+    await api.post(`/sprint/deactivateSprint`, {
+        id: id,
+        is_active: false,
+    })
+        .then(response => {
+            console.log(response);
+        })
+        .catch(error => {
+            console.error(error)
+        })
+
+    fetchAllSprint();
 }
 </script>
