@@ -125,6 +125,5 @@ const handleConfirmSprint = async (data: ProjectInterface) => {
 
 const handleCloseSprint = () => {
     showSprintModal.value = false;
-    console.log("close")
 }
 </script>
