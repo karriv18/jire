@@ -14,11 +14,23 @@
                         <h6>{{ props.item?.title }}</h6>
                         <p class="badge text-bg-secondary">{{ props.item?.status }}</p>
                     </div>
-                    <div class="d-flex align-items-center justify-content-start">
-                        <p><i class="bi bi-calendar"></i> Due Date {{ props.item?.expiration_date }}</p>
+                    <div class="d-flex align-items-between justify-content-between">
+                        <p><i class="bi bi-calendar"></i> Start Date </p>
+                        <p class="badge text-bg-primary">{{ props.item?.start_date }}</p>
+                    </div>
+                    <div class="d-flex align-items-between justify-content-between">
+                        <p><i class="bi bi-calendar"></i> Expiration Date </p>
+                        <p class="badge text-bg-danger">{{ props.item?.expiration_date }}</p>
+                    </div>
+                    <div class="d-flex flex-column align-items-start">
+                        <p>Description</p>
+                        <p class="text text-secondary">{{ props.item?.description }}</p>
                     </div>
                 </div>
-                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal"
+                        @click="close">Close</button>
+                </div>
             </div>
         </div>
     </div>
