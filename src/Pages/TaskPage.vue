@@ -123,7 +123,7 @@ const handleConfirmUpdate = async (data: TaskInterface) => {
             console.log(response)
         })
         .catch(error => {
-            console.log(error)
+            console.error(error)
         })
     await fetchData();
 
@@ -189,7 +189,7 @@ const handleConfirm = (data: { title: string; name: string; description: string;
         story_points: data.storyPoints,
         status: 'todo',
         user_type: "Admin",
-        sprint_id: sprintId, 
+        sprint_id: sprintId,
     })
         .then(response => {
             console.log('Task created successfully, ', response.data);
@@ -222,7 +222,7 @@ const fetchData = async () => {
         })
         .catch(error => {
             error = "Error fetching data: " + error.message;
-            console.log("Error fetch data: " + error);
+            console.error("Error fetch data: " + error);
         })
 }
 

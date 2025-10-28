@@ -9,11 +9,13 @@
             </div>
             <div class="bg-white p-2 d-flex flex-wrap gap-2 justify-content-center align-items-center">
                 <SprintCard v-for="sprint in listSprint" :key="sprint.id" :sprint="sprint"
-                    @click="getTasksFromSprint(sprint.id), projectId = sprint.id" @edit="handleEditSprint(sprint)" />
+                    @click="getTasksFromSprint(sprint.id), projectId = sprint.id" @edit="handleEditSprint(sprint)"
+                    @view="handleViewSprint(sprint)" />
             </div>
         </div>
         <UpdateSprint :item="selectedSprint" :show="showUpdateSprint" header="Edit Sprint"
             @confirm="handleConfirmUpdate" @close="handleCloseSprint" />
+        <SprintView :item="selectedSprint" :show="showViewSprint" header="View Sprint" @close="hanleCloseSprint" />
     </div>
 </template>
 <script setup lang="ts">
@@ -23,6 +25,7 @@ import SideBar from '@/components/SideBar.vue';
 import api from '@/plugins/api';
 import router from '@/router';
 import UpdateSprint from '@/components/sprint/UpdateSprint.vue';
+import SprintView from '@/components/sprint/SprintView.vue';
 
 interface SprintInterface {
     id?: number;
@@ -44,6 +47,8 @@ onMounted(() => {
 let sprints = ref<SprintInterface[]>([]);
 
 const showUpdateSprint = ref(false);
+
+const showViewSprint = ref(false);
 
 const selectedSprint = ref<SprintInterface>();
 
@@ -104,5 +109,16 @@ const handleEditSprint = (item: SprintInterface) => {
 
 const handleCloseSprint = () => {
     showUpdateSprint.value = false;
+}
+
+const handleViewSprint = async (item: SprintInterface) => {
+    console.log(item)
+    selectedSprint.value = { ...item }
+    showViewSprint.value = true;
+}
+
+const hanleCloseSprint = async () => {
+    showViewSprint.value = false;
+
 }
 </script>
