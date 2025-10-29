@@ -28,7 +28,6 @@
                             <td>{{ user.team?.name }}</td>
                             <td>
                                 {{ user.position?.name }}
-
                             </td>
                             <td>
                                 <button class="border-0 dropdown-toggle" type="button" data-bs-toggle="dropdown"

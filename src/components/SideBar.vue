@@ -42,7 +42,8 @@
       <li>
         <a href="#" class="d-flex nav-link text-white">
           <button @click="goToInbox" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-envelope me-2"></i> Inbox
+            <i class="bi bi-envelope me-2"></i> Inbox <span class="badge text-bg-secondary">{{ totalNotification
+            }}</span>
           </button>
         </a>
       </li>
@@ -71,10 +72,17 @@
   </aside>
 </template>
 <script setup lang="ts">
+import api from '@/plugins/api';
 import router from '@/router';
 import { useAuthStore } from '@/stores/auth';
+import { onMounted, ref } from 'vue';
+
+onMounted(() => {
+  fetchNotification();
+})
 
 const authStore = useAuthStore();
+let totalNotification = ref(0);
 
 const logout = () => {
   authStore.logout();
@@ -107,5 +115,20 @@ const goToInbox = () => {
 
 const goToSettings = () => {
   router.push('/settings/index');
+}
+
+const fetchNotification = () => {
+  let employeeId = authStore.getId();
+
+  api.get(`/notifications/getNotification/${employeeId}`, {
+
+  })
+    .then(response => {
+      let res = response.data;
+      totalNotification.value = res.totalNotifications;
+    })
+    .catch(error => {
+      console.error(error)
+    })
 }
 </script>
