@@ -10,6 +10,7 @@ import Sprint from "@/Pages/Sprint/IndexPage.vue";
 import Teams from "@/Pages/Teams/IndexPage.vue";
 import Inbox from "@/Pages/Inbox/IndexPage.vue";
 import Settings from "@/Pages/Inbox/IndexPage.vue";
+import Users from "@/Pages/Users/UsersPage.vue";
 
 const routes = [
     { path: '/', component: Login },
@@ -24,6 +25,7 @@ const routes = [
     { path: '/teams/index', component: Teams },
     { path: '/inbox/index', component: Inbox },
     { path: '/settings/index', component: Settings },
+    { path: '/users/index/:team_id?', component: Users }
 ]
 
 const router = createRouter({

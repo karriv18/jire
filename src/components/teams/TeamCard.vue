@@ -1,5 +1,5 @@
 <template>
-    <div class="w-25">
+    <div class="w-25 team-card" @click="props.onClick">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h6>{{ props.team.name }}</h6>
@@ -22,7 +22,13 @@ interface TeamInterface {
 
 const props = defineProps<{
     team: TeamInterface;
+    onClick: () => void;
 }>();
 
 
 </script>
+<style scoped>
+.team-card {
+    cursor: pointer;
+}
+</style>
