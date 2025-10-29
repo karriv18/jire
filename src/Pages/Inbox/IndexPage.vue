@@ -8,11 +8,12 @@
                 </div>
             </div>
             <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
-                
+                <InboxCard />
             </div>
         </div>
     </div>
 </template>
 <script setup lang="ts">
 import SideBar from '@/components/SideBar.vue';
+import InboxCard from '@/components/inbox/InboxCard.vue';
 </script>
