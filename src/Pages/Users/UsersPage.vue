@@ -17,7 +17,6 @@
                             <th scope="col">Email</th>
                             <th scope="col">Team</th>
                             <th scope="col">Position</th>
-                            <th scope="col">Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -26,9 +25,28 @@
                             <td>{{ user.name }}</td>
                             <td>{{ user.email }}</td>
                             <td>{{ user.team?.name }}</td>
-                            <td>{{ user.position?.name }}</td>
                             <td>
+                                {{ user.position?.name }}
+                                <button class="border-0 dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <button class="border-0 w-100 bg-transparent" @click="props.onClick">
+                                            <a class="dropdown-item" href="#">
+                                                <i class="bi bi-trash"></i> Remove
+                                            </a>
+                                        </button>
 
+                                    </li>
+                                    <li>  
+                                        <button class="border-0 w-100 bg-transparent" @click="props.onClick">
+                                            <a class="dropdown-item" href="#">
+                                                <i class="bi bi-pencil-square"></i> Modify
+                                            </a>
+                                        </button>
+                                    </li>
+                                </ul>
                             </td>
                         </tr>
                     </tbody>
@@ -74,7 +92,6 @@ const listOfUsers = computed(() => {
     return teamId ? users.value.filter((user: UserInterface) => user.team.id == teamId) : users.value
 })
 
-console.log(teamId)
 const fetchUsers = async () => {
     await api.get('/employee/index', {})
         .then(response => {
