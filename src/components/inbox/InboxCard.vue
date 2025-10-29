@@ -6,6 +6,7 @@
             </div> -->
             <div class="d-flex flex-column justify-content-center align-items-start w-25">
                 <!-- <p class="fw-bold m-0">Sprint Expiration: {{ props.sprint.name }}</p> -->
+                <p class="m-0">Expired Sprint -  <span class="fw-bold ">June, 12 2025</span></p>
             </div>
         </div>
         <span
