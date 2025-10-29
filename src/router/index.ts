@@ -25,7 +25,7 @@ const routes = [
     { path: '/teams/index', component: Teams },
     { path: '/inbox/index', component: Inbox },
     { path: '/settings/index', component: Settings },
-    { path: '/users/index/:team_id?', component: Users }
+    { path: '/users/index/:team_id/:team_name?', component: Users }
 ]
 
 const router = createRouter({

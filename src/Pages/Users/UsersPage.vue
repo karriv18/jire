@@ -4,7 +4,7 @@
         <div class="flex-grow-1 p-2">
             <div class="container mb-3">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5>Users</h5>
+                    <h5>Users <span class="text-muted">{{ teamName }}</span> </h5>
                     <button class="btn btn-dark" @click="showModal = true">+ </button>
                 </div>
             </div>
@@ -17,6 +17,7 @@
                             <th scope="col">Email</th>
                             <th scope="col">Team</th>
                             <th scope="col">Position</th>
+                            <th scope="col">Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -27,20 +28,22 @@
                             <td>{{ user.team?.name }}</td>
                             <td>
                                 {{ user.position?.name }}
+
+                            </td>
+                            <td>
                                 <button class="border-0 dropdown-toggle" type="button" data-bs-toggle="dropdown"
                                     aria-expanded="false">
                                 </button>
                                 <ul class="dropdown-menu">
                                     <li>
-                                        <button class="border-0 w-100 bg-transparent" @click="props.onClick">
+                                        <button class="border-0 w-100 bg-transparent">
                                             <a class="dropdown-item" href="#">
                                                 <i class="bi bi-trash"></i> Remove
                                             </a>
                                         </button>
-
                                     </li>
-                                    <li>  
-                                        <button class="border-0 w-100 bg-transparent" @click="props.onClick">
+                                    <li>
+                                        <button class="border-0 w-100 bg-transparent">
                                             <a class="dropdown-item" href="#">
                                                 <i class="bi bi-pencil-square"></i> Modify
                                             </a>
@@ -64,6 +67,7 @@ import api from '@/plugins/api';
 const showModal = ref(false);
 const route = useRoute();
 const teamId = route.params.team_id;
+const teamName = route.params.team_name ? '/ ' + route.params.team_name : '';
 
 onMounted(() => {
     fetchUsers();
@@ -109,4 +113,9 @@ const fetchUsers = async () => {
             console.error(error);
         })
 }
+
+// const showModalModify = (user: UserInterface) => {
+//     console.log(user)
+// }
+
 </script>

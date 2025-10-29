@@ -9,7 +9,8 @@
                 </div>
             </div>
             <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
-                <TeamCard v-for="team in listOfTeams" :key="team.id" :team="team" @click="goToUserTeams(team.id)" />
+                <TeamCard v-for="team in listOfTeams" :key="team.id" :team="team"
+                    @click="goToUserTeams(team.id, team.name)" />
             </div>
         </div>
         <TeamCreate :show="showModal" header="Team" @close="handleCloseTeamModal" @confirm="handleSubmitTeam" />
@@ -78,7 +79,7 @@ const handleSubmitTeam = async (data: TeamInterface) => {
     fetchAllTeams();
 }
 
-const goToUserTeams = (id: number) => {
-    router.push(`/users/index/${id}`);
+const goToUserTeams = (id: number, name: string) => {
+    router.push(`/users/index/${id}/${name}`);
 } 
 </script>
