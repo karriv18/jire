@@ -7,12 +7,10 @@
                     <h5>Inbox</h5>
                 </div>
             </div>
-            <div class="notification-container ">
-                <div
-                    class="d-flex flex-wrap gap-2 justify-content-center align-items-center bg-body-tertiary p-2 container rounded">
-                    <InboxCard v-for="notification in listOfNotification" :key="notification.id"
-                        :notification="notification" />
-                </div>
+            <div
+                class="notification-container  d-flex flex-wrap gap-2 justify-content-center align-items-center bg-body-tertiary p-2 container rounded border border-black">
+                <InboxCard v-for="notification in listOfNotification" :key="notification.id"
+                    :notification="notification" @click="markAsRead(notification.id)" />
             </div>
         </div>
     </div>
@@ -25,7 +23,7 @@ import api from '@/plugins/api';
 import { useAuthStore } from '@/stores/auth';
 
 interface NotificationInterface {
-    id: number;
+    id: string;
     project_id?: number;
     data: string;
     message?: string;
@@ -49,6 +47,7 @@ const fetchAllNotification = async () => {
         const data = res.data.notifications;
 
         items.value = data.map((notification: NotificationInterface) => {
+            console.log(notification)
             return {
                 id: notification.id,
                 project_id: notification.project_id,
@@ -60,6 +59,22 @@ const fetchAllNotification = async () => {
         console.error(error)
     }
 }
+
+const markAsRead = async (id: string) => {
+    try { 
+        const response = api.put('/notifications/markAsRead', { 
+            id: id, 
+            read_at: '2025-01-01'
+        });
+
+        console.log(response)
+        fetchAllNotification();
+    }
+    catch(error){ 
+        console.error(error)
+    }
+}
+
 </script>
 <style scoped>
 .notification-container {
