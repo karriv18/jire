@@ -8,7 +8,7 @@
                         @click="close"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="d-flex flex-colum justify-content-start align-items-start mb-3">
+                    <div class="d-flex flex-column justify-content-start align-items-start mb-3">
                         <BaseInput type="name" v-model="name" placeholder="Name" label="Name" />
                     </div>
                     <div class="d-flex flex-column justify-content-start align-items-start mb-3">
@@ -33,6 +33,7 @@
 <script setup lang="ts">
 import { defineProps, defineEmits, ref } from 'vue';
 import BaseInput from '../common/BaseInput.vue';
+
 interface TeamInterface {
     name: string;
     description?: string;

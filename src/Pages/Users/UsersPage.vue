@@ -54,6 +54,7 @@
                     </tbody>
                 </table>
             </div>
+            <UserCreate :show="showModal" header="Add User" @close="hideModal" @confirm="handleConfirm " />
         </div>
     </div>
 </template>
@@ -62,7 +63,7 @@ import SideBar from '@/components/SideBar.vue';
 import { ref, onMounted, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import api from '@/plugins/api';
-
+import UserCreate from '@/components/users/UserCreate.vue';
 const showModal = ref(false);
 const route = useRoute();
 const teamId = route.params.team_id;
@@ -113,10 +114,15 @@ const fetchUsers = async () => {
         })
 }
 
+const hideModal = () => {
+    showModal.value = false;
+}
 // const showModalModify = (user: UserInterface) => {
 //     console.log(user)
 // }
-
+const handleConfirm = () => {
+    console.log("Hello")
+}
 </script>
 <style scoped>
 .scrollable-content {
