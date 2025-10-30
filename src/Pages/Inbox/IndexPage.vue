@@ -7,8 +7,12 @@
                     <h5>Inbox</h5>
                 </div>
             </div>
-            <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
-                <InboxCard />
+            <div class="notification-container ">
+                <div
+                    class="d-flex flex-wrap gap-2 justify-content-center align-items-center bg-body-tertiary p-2 container rounded">
+                    <InboxCard v-for="notification in listOfNotification" :key="notification.id"
+                        :notification="notification" />
+                </div>
             </div>
         </div>
     </div>
@@ -16,4 +20,61 @@
 <script setup lang="ts">
 import SideBar from '@/components/SideBar.vue';
 import InboxCard from '@/components/inbox/InboxCard.vue';
+import { onMounted, ref, computed } from 'vue';
+import api from '@/plugins/api';
+import { useAuthStore } from '@/stores/auth';
+
+interface NotificationInterface {
+    id: number;
+    project_id?: number;
+    data: string;
+    message?: string;
+}
+
+onMounted(() => {
+    fetchAllNotification();
+})
+
+let items = ref<NotificationInterface[]>([])
+
+let listOfNotification = computed(() => {
+    return items.value
+})
+
+const authStore = useAuthStore();
+const fetchAllNotification = async () => {
+    try {
+        const employeeId = authStore.getId();
+        const res = await api.get(`/notifications/getNotification/${employeeId}`);
+        const data = res.data.notifications;
+
+        items.value = data.map((notification: NotificationInterface) => {
+            return {
+                id: notification.id,
+                project_id: notification.project_id,
+                message: JSON.parse(notification.data).message
+            }
+        })
+    }
+    catch (error) {
+        console.error(error)
+    }
+}
 </script>
+<style scoped>
+.notification-container {
+    max-height: 80vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.5rem;
+}
+
+.notifications-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notifications-container::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 3px;
+}
+</style>
