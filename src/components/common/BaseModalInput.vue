@@ -80,6 +80,10 @@ const confirm = () => {
         description: description.value,
         storyPoints: storyPoints.value,
     });
+    title.value = "";
+    name.value = "";
+    description.value = "";
+    storyPoints.value = 0;
 };
 
 

@@ -42,8 +42,9 @@
       <li>
         <a href="#" class="d-flex nav-link text-white">
           <button @click="goToInbox" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-envelope me-2"></i> Inbox <span class="badge text-bg-secondary">{{ totalNotification
-            }}</span>
+            <i class="bi bi-envelope me-2"></i> Inbox <span class="badge text-bg-secondary">{{ totalNotification ?
+              totalNotification : props.countInbox
+              }}</span>
           </button>
         </a>
       </li>
@@ -75,12 +76,15 @@
 import api from '@/plugins/api';
 import router from '@/router';
 import { useAuthStore } from '@/stores/auth';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, defineProps } from 'vue';
 
 onMounted(() => {
   fetchNotification();
 })
 
+const props = defineProps<{
+  countInbox: number;
+}>();
 const authStore = useAuthStore();
 let totalNotification = ref(0);
 

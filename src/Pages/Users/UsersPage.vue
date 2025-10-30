@@ -20,7 +20,7 @@
                             <th scope="col">Action</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="scrollable-content">
                         <tr v-for="(user, index) in listOfUsers" :key="index">
                             <td>{{ index + 1 }}</td>
                             <td>{{ user.name }}</td>
@@ -118,3 +118,12 @@ const fetchUsers = async () => {
 // }
 
 </script>
+<style scoped>
+.scrollable-content {
+    max-height: 80vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.5rem;
+
+}
+</style>

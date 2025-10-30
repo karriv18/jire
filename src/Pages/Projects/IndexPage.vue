@@ -7,7 +7,11 @@
                     <h5>Projects</h5>
                     <button class="btn btn-dark" @click="showModal = true">+ </button>
                 </div>
-                <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
+                <div v-if="!listProjects.length" class="d-flex flex-row align-items-center justify-content-center">
+                    <p>No Projects yet.</p>
+                </div>
+                <div v-if="listProjects.length > 0"
+                    class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
                     <ProjectCard v-for="project in listProjects" :key="project.id" header="Featured"
                         :status="project.status" :title="project.title" :description="project.description"
                         @click="showSprintModal = true, projectId = project?.id" />

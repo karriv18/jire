@@ -16,10 +16,13 @@
                             </div>
                             <button id="show-modal" @click="showModal = true"
                                 class="border-0 bg-white rounded p-0 mb-2">+</button>
-                            <div class="drag-el card" v-for="item in listToDo" :key="item.id" draggable="true"
-                                @dragstart="startDrag($event, item)">
-                                <TaskCard @viewDetails="showTask" :item="item" />
+                            <div class="scrollable-container">
+                                <div class="drag-el card" v-for="item in listToDo" :key="item.id" draggable="true"
+                                    @dragstart="startDrag($event, item)">
+                                    <TaskCard @viewDetails="showTask" :item="item" />
+                                </div>
                             </div>
+
                         </div>
 
                         <div class="drop-zone d-flex flex-column rounded shadow-sm p-3 mb-5 rounded"
@@ -30,9 +33,11 @@
                             </div>
                             <button id="show-modal" @click="showModal = true"
                                 class="border-0 bg-white rounded p-0 mb-2">+</button>
-                            <div class="drag-el card" v-for="item in listInProgress" :key="item.id" draggable="true"
-                                @dragstart="startDrag($event, item)">
-                                <TaskCard @viewDetails="showTask" :item="item" />
+                            <div class="scrollable-container">
+                                <div class="drag-el card" v-for="item in listInProgress" :key="item.id" draggable="true"
+                                    @dragstart="startDrag($event, item)">
+                                    <TaskCard @viewDetails="showTask" :item="item" />
+                                </div>
                             </div>
                         </div>
 
@@ -44,9 +49,11 @@
                             </div>
                             <button id="show-modal" @click="showModal = true"
                                 class="border-0 bg-white rounded p-0 mb-2">+</button>
-                            <div class="drag-el card" v-for="item in listDone" :key="item.id" draggable="true"
-                                @dragstart="startDrag($event, item)">
-                                <TaskCard @viewDetails="showTask" :item="item" />
+                            <div class="scrollable-container">
+                                <div class="drag-el card" v-for="item in listDone" :key="item.id" draggable="true"
+                                    @dragstart="startDrag($event, item)">
+                                    <TaskCard @viewDetails="showTask" :item="item" />
+                                </div>
                             </div>
                         </div>
                         <BaseModalInput :show="showModal" header="Form Task" @confirm="handleConfirm"
@@ -234,5 +241,12 @@ const fetchData = async () => {
     padding: 10px;
     height: 100%;
     width: 25vw;
+}
+
+.scrollable-container {
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.5rem;
 }
 </style>

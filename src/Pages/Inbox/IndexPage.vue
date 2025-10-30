@@ -7,7 +7,10 @@
                     <h5>Inbox</h5>
                 </div>
             </div>
-            <div
+            <div v-if="!listOfNotification.length" class="d-flex flex-row align-items-center justify-content-center">
+                <p>No Notifications yet.</p>
+            </div>
+            <div v-if="listOfNotification.length > 0"
                 class="notification-container  d-flex flex-wrap gap-2 justify-content-center align-items-center bg-body-tertiary p-2 container rounded border border-black">
                 <InboxCard v-for="notification in listOfNotification" :key="notification.id"
                     :notification="notification" @click="markAsRead(notification.id)" />
@@ -61,16 +64,16 @@ const fetchAllNotification = async () => {
 }
 
 const markAsRead = async (id: string) => {
-    try { 
-        const response = api.put('/notifications/markAsRead', { 
-            id: id, 
+    try {
+        const response = api.put('/notifications/markAsRead', {
+            id: id,
             read_at: '2025-01-01'
         });
 
         console.log(response)
         fetchAllNotification();
     }
-    catch(error){ 
+    catch (error) {
         console.error(error)
     }
 }

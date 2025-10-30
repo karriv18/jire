@@ -7,11 +7,19 @@
                     <h5>Sprint</h5>
                 </div>
             </div>
-            <div class="bg-white p-2 d-flex flex-wrap gap-2 justify-content-center align-items-center">
-                <SprintCard v-for="sprint in listSprint" :key="sprint.id" :sprint="sprint"
-                    @click="getTasksFromSprint(sprint.id), projectId = sprint.id" @edit="handleEditSprint(sprint)"
-                    @view="handleViewSprint(sprint)" @delete="handleDeleteSprint(sprint.id)" />
+            <div v-if="!listSprint.length" class="d-flex flex-row align-items-center justify-content-center">
+                <p>No Sprint yet.</p>
             </div>
+            <div class="scrollable-content p-2">
+
+                <div v-if="listSprint.length > 0"
+                    class="bg-white p-2 d-flex flex-wrap gap-2 justify-content-center align-items-center">
+                    <SprintCard v-for="sprint in listSprint" :key="sprint.id" :sprint="sprint"
+                        @click="getTasksFromSprint(sprint.id), projectId = sprint.id" @edit="handleEditSprint(sprint)"
+                        @view="handleViewSprint(sprint)" @delete="handleDeleteSprint(sprint.id)" />
+                </div>
+            </div>
+
         </div>
         <UpdateSprint :item="selectedSprint" :show="showUpdateSprint" header="Edit Sprint"
             @confirm="handleConfirmUpdate" @close="handleCloseSprint" />
@@ -144,3 +152,13 @@ const handleDeleteSprint = async (id: number) => {
     fetchAllSprint();
 }
 </script>
+<style scoped>
+.scrollable-content {
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.5rem;
+    border: 1px solid black;
+    border-radius: 0.5rem;
+}
+</style>
