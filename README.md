@@ -25,7 +25,8 @@ See [Configuration Reference](https://cli.vuejs.org/config/).
 
 
 ## Modules
-    - Sign Up
+
+### 1. Sign Up
     - Login
     - Users 
     - Projects
