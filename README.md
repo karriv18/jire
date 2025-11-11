@@ -24,7 +24,7 @@ npm run lint
 See [Configuration Reference](https://cli.vuejs.org/config/).
 
 
-## Modules
+## Modules Description
 
 ### 1. Sign Up
     - Creation of User account before going to Logging in and making account active
