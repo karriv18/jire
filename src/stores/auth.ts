@@ -53,4 +53,4 @@ export const useAuthStore = defineStore('auth', () => {
         return id.value || localStorage.getItem("id");
     }
     return { user, token, isAuthenticated, setUser, setToken, setId, logout, getToken, getUser, getId };
-})
+});
