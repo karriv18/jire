@@ -73,13 +73,13 @@
   </aside>
 </template>
 <script setup lang="ts">
-import api from '@/plugins/api';
+// import api from '@/plugins/api';
 import router from '@/router';
 import { useAuthStore } from '@/stores/auth';
 import { onMounted, ref, defineProps } from 'vue';
 
 onMounted(() => {
-  fetchNotification();
+  // fetchNotification();
 })
 
 const props = defineProps<{
@@ -121,10 +121,10 @@ const goToSettings = () => {
   router.push('/settings/index');
 }
 
-const fetchNotification = () => {
+/* const fetchNotification = async () => {
   let employeeId = authStore.getId();
 
-  api.get(`/notifications/getNotification/${employeeId}`, {
+  await api.get(`/notifications/getNotification/${employeeId}`, {
 
   })
     .then(response => {
@@ -134,5 +134,5 @@ const fetchNotification = () => {
     .catch(error => {
       console.error(error)
     })
-}
+} */
 </script>

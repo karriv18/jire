@@ -57,6 +57,8 @@ import {
 } from "chart.js";
 import DashboardCard from '@/components/DashBoardCard.vue';
 import { useAuthStore } from '@/stores/auth';
+import { useDashboardStore } from '@/stores/dashboard';
+import router from '@/router';
 
 onMounted(() => {
     getToken();
@@ -66,12 +68,20 @@ onMounted(() => {
     setLineChart();
     getDashboardTotal();
 });
+
 const authStore = useAuthStore();
+const dashboardStore = useDashboardStore(); 
 
 const getToken = () => {
     console.log(authStore.getToken())
     console.log(authStore.getId())
+    console.log(dashboardStore.widgets);
+    if (!authStore.getToken()){ 
+        router.push('/');
+    }
 }
+
+
 
 let totalProjects = ref(0);
 let totalUsers = ref(0);

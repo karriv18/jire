@@ -23,7 +23,6 @@ export const useAuthStore = defineStore('auth', () => {
         }
         token.value = authToken;
         isAuthenticated.value = !!authToken;
-        localStorage.setItem("token", authToken);
     }
 
     const setId = (Id: Number | null) => {
@@ -31,7 +30,6 @@ export const useAuthStore = defineStore('auth', () => {
             return;
         }
         id.value = Id;
-        localStorage.setItem("id", Id.toString());
     }
 
     const logout = () => {
@@ -42,7 +40,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     const getToken = () => {
-        return localStorage.getItem("token");
+        return token.value;
     }
 
     const getUser = () => {
@@ -50,7 +48,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     const getId = () => {
-        return id.value || localStorage.getItem("id");
+        return id.value;
     }
     return { user, token, isAuthenticated, setUser, setToken, setId, logout, getToken, getUser, getId };
 });
