@@ -74,12 +74,12 @@ const submitForm = async () => {
             return;
         }
 
-        const { data } = await api.post('/authentication/login', {
+        const { data } = await api.post('/auth/login', {
             email: email.value,
             password: password.value,
         })
-        authStore.setUser(data.data.user);
-        authStore.setToken(data.data.accessToken);
+        authStore.setUser(data.user);
+        authStore.setToken(data.token);
         authStore.setId(data.employee_id);
 
         api.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
