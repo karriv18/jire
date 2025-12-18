@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
 import { ref } from 'vue';
+import api from "@/plugins/api";
 
 interface User {
     id: number;
@@ -9,20 +10,58 @@ interface User {
 
 export const useAuthStore = defineStore('auth', () => {
     const user = ref<User | null>(null);
-    const token = ref<string | null>(null);
     const id = ref<Number | null>(null);
+
+    const accessToken = ref<string | null>(null);
     const isAuthenticated = ref(false);
+    const refToken = ref<string | null>(null);
+
+    let pendingRequest: Array<any> = [];
+    let isRefresh: Boolean = false;
 
     const setUser = (userData: User | null) => {
         user.value = userData;
     }
 
-    const setToken = (authToken: string | null) => {
+    const setAccessToken = (authToken: string | null) => {
         if (!authToken) {
             return;
         }
-        token.value = authToken;
+        accessToken.value = authToken;
         isAuthenticated.value = !!authToken;
+    }
+
+    const setRefreshToken = (token: string) => { 
+        refToken.value = token; 
+        isAuthenticated.value = !!token;
+    }
+
+    const refreshToken = async () => {
+        if (isRefresh) {
+            return new Promise(resolve => {
+                pendingRequest.push(resolve);
+            })
+        }
+
+        isRefresh = true;
+
+        try {
+            const response = await api.post('/authentication/refresh-token'); 
+            setRefreshToken(response.data.accessToken);
+            isRefresh = false; 
+            pendingRequest.forEach(resolve => resolve());
+            pendingRequest = [];
+
+            return response.data.accessToken;
+        }
+        catch (error) {
+            isRefresh = true;
+            pendingRequest.forEach(resolve => resolve(Promise.reject(error)));
+            pendingRequest = [];
+
+            logout(); 
+            throw error;
+        }
     }
 
     const setId = (Id: Number | null) => {
@@ -32,15 +71,21 @@ export const useAuthStore = defineStore('auth', () => {
         id.value = Id;
     }
 
+    const getRefreshToken = () => { 
+        refreshToken();
+        return refToken.value;
+    }
+
     const logout = () => {
         user.value = null;
-        token.value = null;
+        accessToken.value = null;
         isAuthenticated.value = false;
+        setAccessToken(null);
         return;
     }
 
-    const getToken = () => {
-        return token.value;
+    const getAccessToken = () => {
+        return accessToken.value;
     }
 
     const getUser = () => {
@@ -50,5 +95,5 @@ export const useAuthStore = defineStore('auth', () => {
     const getId = () => {
         return id.value;
     }
-    return { user, token, isAuthenticated, setUser, setToken, setId, logout, getToken, getUser, getId };
+    return { user, accessToken, isAuthenticated, setUser, setAccessToken, setRefreshToken, setId, logout, getAccessToken, getRefreshToken, getUser, getId };
 });

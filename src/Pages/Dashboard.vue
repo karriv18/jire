@@ -72,16 +72,16 @@ onMounted(() => {
 const authStore = useAuthStore();
 const dashboardStore = useDashboardStore(); 
 
-const getToken = () => {
-    console.log(authStore.getToken())
+const getToken = async () => {
+    console.log(authStore.getAccessToken())
+    console.log(authStore.getRefreshToken())
+
     console.log(authStore.getId())
     console.log(dashboardStore.widgets);
-    if (!authStore.getToken()){ 
+    if (!authStore.getAccessToken() || !authStore.getRefreshToken()){ 
         router.push('/');
     }
 }
-
-
 
 let totalProjects = ref(0);
 let totalUsers = ref(0);

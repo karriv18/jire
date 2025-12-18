@@ -8,7 +8,7 @@ const api = axios.create({
 
 api.interceptors.request.use((request: InternalAxiosRequestConfig): InternalAxiosRequestConfig | Promise<InternalAxiosRequestConfig> => {
     const authStore = useAuthStore();
-    request.headers.Authorization = authStore.token;
+    request.headers.Authorization = authStore.accessToken;
     return request;
 }, (error) => {
     return Promise.reject(error);

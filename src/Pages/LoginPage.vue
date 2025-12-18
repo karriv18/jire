@@ -50,7 +50,6 @@ import { required } from '@vuelidate/validators';
 import BaseInput from '../components/common/BaseInput.vue';
 import BaseHeader from '../components/common/BaseHeader.vue';
 import api from '@/plugins/api';
-// import axios from 'axios';
 import { useAuthStore } from '@/stores/auth';
 
 
@@ -74,15 +73,16 @@ const submitForm = async () => {
             return;
         }
 
-        const { data } = await api.post('/auth/login', {
+        const { data } = await api.post('/authentication/login', {
             email: email.value,
             password: password.value,
         })
-        authStore.setUser(data.user);
-        authStore.setToken(data.token);
-        authStore.setId(data.employee_id);
 
-        api.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
+        authStore.setUser(data.data.user);
+        authStore.setAccessToken(data.data.accessToken);
+        authStore.setId(data.data.user.id);
+
+        api.defaults.headers.common['Authorization'] = `Bearer ${data.data.accessToken}`;
 
         router.push('/dashboard');
         return;
