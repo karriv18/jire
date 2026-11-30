@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import Login from "@/Pages/LoginPage.vue";
 import SignUp from "@/Pages/SignUp.vue";
 import TaskPage from "@/Pages/TaskPage.vue";
-import Dashboard from "@/Pages/Dashboard.vue";
+import DashboardPage from "@/Pages/DashboardPage.vue";
 import CreateTask from "@/Pages/CreateTask.vue";
 import TeamsPage from "@/Pages/TeamsPage.vue";
 import Projects from "@/Pages/Projects/IndexPage.vue";
@@ -17,7 +17,7 @@ const routes = [
     { path: '/login', component: Login },
     { path: '/task/:sprint_id?', component: TaskPage },
     { path: '/signup', component: SignUp },
-    { path: '/dashboard', component: Dashboard },
+    { path: '/dashboard', component: DashboardPage },
     { path: '/create-task', component: CreateTask },
     { path: '/teams', component: TeamsPage },
     { path: '/projects/index', component: Projects },
