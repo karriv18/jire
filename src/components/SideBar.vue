@@ -1,89 +1,125 @@
 <template>
-  <aside class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark gap-2" style="width: 250px; min-height: 100vh;">
-    <button @click="goToDashboard"
-      class="bg-transparent border-0  mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-      <span class="fs-4 fw-bold">Jirac.io</span>
-    </button>
-    <ul class="nav nav-pills flex-column mb-auto">
-      <li class="nav-item">
-        <a href="#" class="d-flex nav-link text-white" aria-current="page">
-          <button @click="goToDashboard" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-columns me-2"></i> Dashboard</button>
-        </a>
-      </li>
-      <li>
-        <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToProjects" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-card-checklist me-2"></i> Projects
-          </button>
-        </a>
-      </li>
-      <li>
-        <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToSprint" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-clock-history me-2"></i> Sprint
-          </button>
-        </a>
-      </li>
-      <li>
-        <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToTask" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-kanban me-2"></i> Tasks
-          </button>
-        </a>
-      </li>
-      <li>
-        <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToTeams" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-people-fill me-2"></i> Teams
-          </button>
-        </a>
-      </li>
-      <li>
-        <a href="#" class="d-flex nav-link text-white">
-          <button @click="goToInbox" class="bg-transparent text-light p-0 border-0">
-            <i class="bi bi-envelope me-2"></i> Inbox <span class="badge text-bg-secondary">{{ totalNotification ?
-              totalNotification : props.countInbox
-              }}</span>
-          </button>
-        </a>
-      </li>
-    </ul>
-    <hr />
-    <div class="dropdown">
-      <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1"
-        data-bs-toggle="dropdown" aria-expanded="false">
-        <strong>User</strong>
-      </a>
-      <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
-        <li>
-          <a class="dropdown-item" href="#">
-            <button @click="goToSettings" class="bg-transparent text-light p-0 border-0">
-              Settings
-            </button>
-          </a>
-        </li>
-        <li><a class="dropdown-item" href="#">Profile</a></li>
-        <li>
-          <hr class="dropdown-divider" />
-        </li>
-        <li><button class="dropdown-item" @click="logout">Sign out</button></li>
-      </ul>
+  <aside class="w-60 shrink-0 min-h-screen bg-[#181B22] text-[#F0F2F8] border-r border-[#2A2E3B] flex flex-col justify-between p-4 sticky top-0">
+    <div class="flex flex-col gap-6">
+      <button @click="goToDashboard" type="button"
+        class="flex items-center gap-2 px-2.5 py-1.5 rounded bg-transparent border-0 hover:bg-[#242834] transition-colors duration-100 text-left">
+        <span class="w-7 h-7 rounded bg-[#2563EB] text-[#EEEFFF] flex items-center justify-center font-bold text-[15px]">J</span>
+        <span class="text-[20px] font-semibold text-[#F0F2F8] tracking-tight">Jirac.io</span>
+      </button>
+
+      <nav aria-label="Main navigation" class="flex flex-col gap-1">
+        <button type="button" @click="goToDashboard"
+          :aria-current="isActive('/dashboard') ? 'page' : undefined"
+          :class="getNavClass('/dashboard')">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" @click="goToProjects"
+          :aria-current="isActive('/projects') ? 'page' : undefined"
+          :class="getNavClass('/projects')">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+          <span>Projects</span>
+        </button>
+
+        <button type="button" @click="goToSprint"
+          :aria-current="isActive('/sprint') ? 'page' : undefined"
+          :class="getNavClass('/sprint')">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sprint</span>
+          <span>Sprint</span>
+        </button>
+
+        <button type="button" @click="goToTask"
+          :aria-current="isActive('/task') ? 'page' : undefined"
+          :class="getNavClass('/task')">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+          <span>Tasks</span>
+        </button>
+
+        <button type="button" @click="goToTeams"
+          :aria-current="isActive('/teams') ? 'page' : undefined"
+          :class="getNavClass('/teams')">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+          <span>Teams</span>
+        </button>
+
+        <button type="button" @click="goToInbox"
+          :aria-current="isActive('/inbox') ? 'page' : undefined"
+          :class="[getNavClass('/inbox'), 'justify-between']">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inbox</span>
+            <span>Inbox</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-[#242834] text-[#F0F2F8] text-xs font-medium tabular-nums">
+            {{ totalNotification ? totalNotification : props.countInbox }}
+          </span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- User Account Menu -->
+    <div class="pt-4 border-t border-[#2A2E3B]">
+      <div class="relative">
+        <ul role="menu" id="menu-user" hidden
+          class="mb-2 w-full rounded-xl bg-[#242834] border border-[#2A2E3B] py-1.5 shadow-xl list-none pl-0">
+          <li role="menuitem" @click="goToSettings"
+            class="px-3 py-2 hover:bg-[#2A3040] cursor-pointer flex items-center gap-2 text-[#F0F2F8]">
+            <span class="material-symbols-outlined text-[15px] text-[#9498A8]" aria-hidden="true">settings</span>
+            <span class="text-sm">Settings</span>
+          </li>
+          <li role="menuitem"
+            class="px-3 py-2 hover:bg-[#2A3040] cursor-pointer flex items-center gap-2 text-[#F0F2F8]">
+            <span class="material-symbols-outlined text-[15px] text-[#9498A8]" aria-hidden="true">person</span>
+            <span class="text-sm">Profile</span>
+          </li>
+          <li role="separator" class="my-1 border-t border-[#2A2E3B]"></li>
+          <li role="menuitem" @click="logout"
+            class="px-3 py-2 hover:bg-[#2A3040] cursor-pointer flex items-center gap-2 text-[#F0F2F8]">
+            <span class="material-symbols-outlined text-[15px] text-[#9498A8]" aria-hidden="true">logout</span>
+            <span class="text-sm">Sign out</span>
+          </li>
+        </ul>
+
+        <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-user"
+          onclick="const m=document.getElementById('menu-user');const open=m.hasAttribute('hidden');m.toggleAttribute('hidden');this.setAttribute('aria-expanded',open);"
+          class="w-full inline-flex items-center justify-between px-2.5 py-2 rounded border-0 bg-[#181B22] text-[#F0F2F8] hover:bg-[#242834] text-sm font-medium transition-colors duration-100">
+          <span class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-[#2563EB] text-[#EEEFFF] flex items-center justify-center text-xs font-medium">U</span>
+            <span>User</span>
+          </span>
+          <span class="material-symbols-outlined text-[15px] text-[#9498A8]" aria-hidden="true">unfold_more</span>
+        </button>
+      </div>
     </div>
   </aside>
 </template>
+
 <script setup lang="ts">
 // import api from '@/plugins/api';
 import router from '@/router';
 import { useAuthStore } from '@/stores/auth';
 import { onMounted, ref, defineProps } from 'vue';
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
+
+const isActive = (pathPrefix: string) => {
+  return route.path.startsWith(pathPrefix);
+};
+
+const getNavClass = (pathPrefix: string) => {
+  const base = 'w-full flex items-center gap-2 px-3 py-2 rounded border-0 text-sm font-medium no-underline transition-colors duration-100 text-left';
+  return isActive(pathPrefix)
+    ? `${base} bg-[#2A3040] text-[#F0F2F8]`
+    : `${base} bg-transparent text-[#9498A8] hover:bg-[#242834] hover:text-[#F0F2F8]`;
+};
 
 onMounted(() => {
   // fetchNotification();
 })
 
 const props = defineProps<{
-  countInbox: number;
+  countInbox?: number;
 }>();
 const authStore = useAuthStore();
 let totalNotification = ref(0);
