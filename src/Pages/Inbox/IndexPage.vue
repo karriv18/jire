@@ -1,9 +1,9 @@
 <template>
-  <div class="min-h-screen flex flex-row bg-[#F7F8FC] text-[#191B23]">
+  <div class="h-screen overflow-hidden flex flex-row bg-[#F7F8FC] text-[#191B23]">
     <SideBar />
 
-    <div class="flex-1 p-6">
-      <div class="container mx-auto flex flex-col gap-4">
+    <div class="flex-1 min-w-0 h-full overflow-y-auto p-6">
+      <div class="container mx-auto max-w-4xl flex flex-col gap-4">
         <!-- Standardized Compact Header + Filter Tabs -->
         <div class="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-[#D5D8E4]">
           <div>
@@ -13,43 +13,25 @@
             </p>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Notification filters"
-            class="inline-flex items-center gap-1 p-1 rounded bg-[#EDEDF9] border border-[#D5D8E4]"
-          >
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="activeFilter === 'all'"
-              @click="activeFilter = 'all'"
-              :class="filterTabClass('all')"
-            >
+          <div role="tablist" aria-label="Notification filters"
+            class="inline-flex items-center gap-1 p-1 rounded bg-[#EDEDF9] border border-[#D5D8E4]">
+            <button type="button" role="tab" :aria-selected="activeFilter === 'all'" @click="activeFilter = 'all'"
+              :class="filterTabClass('all')">
               All
             </button>
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="activeFilter === 'unread'"
-              @click="activeFilter = 'unread'"
-              :class="filterTabClass('unread')"
-            >
+            <button type="button" role="tab" :aria-selected="activeFilter === 'unread'" @click="activeFilter = 'unread'"
+              :class="filterTabClass('unread')">
               Unread
             </button>
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="activeFilter === 'mentions'"
-              @click="activeFilter = 'mentions'"
-              :class="filterTabClass('mentions')"
-            >
+            <button type="button" role="tab" :aria-selected="activeFilter === 'mentions'"
+              @click="activeFilter = 'mentions'" :class="filterTabClass('mentions')">
               Mentions
             </button>
           </div>
         </div>
 
         <!-- Empty State -->
-     <!--    <div
+        <!--    <div
           class="flex flex-col items-center justify-center py-12 px-4 bg-white border border-[#D5D8E4] rounded-xl text-center"
         >
           <div class="w-11 h-11 rounded-lg bg-[#DBE1FF] text-[#182D63] flex items-center justify-center mb-3">
@@ -62,35 +44,23 @@
         </div>
  -->
         <!-- Compact Notifications Feed -->
-        <section
-          v-if="filteredNotifications.length > 0"
-          aria-label="Notifications"
-          class="bg-white border border-[#D5D8E4] rounded-lg overflow-hidden"
-        >
+        <section v-if="filteredNotifications.length > 0" aria-label="Notifications"
+          class="bg-white border border-[#D5D8E4] rounded-lg overflow-hidden">
           <header class="px-4 py-2.5 border-b border-[#D5D8E4] flex items-center justify-between">
             <h2 class="text-sm font-semibold text-[#191B23] m-0">Today</h2>
-            <button
-              type="button"
-              @click="markAllAsRead"
-              class="text-xs font-medium text-[#004AC6] bg-transparent border-0 p-0 hover:underline"
-            >
+            <button type="button" @click="markAllAsRead"
+              class="text-xs font-medium text-[#004AC6] bg-transparent border-0 p-0 hover:underline">
               Mark all read
             </button>
           </header>
 
           <div class="divide-y divide-[#D5D8E4] max-h-[72vh] overflow-y-auto">
-            <div
-              v-for="notification in filteredNotifications"
-              :key="notification.id"
-              @click="markAsRead(notification.id)"
-              :class="notification.unread ? 'bg-[#F3F3FE]' : 'bg-white'"
-              class="px-4 py-3 flex items-start justify-between gap-3 cursor-pointer hover:bg-[#EDEDF9]/60 transition-colors duration-100"
-            >
+            <div v-for="notification in filteredNotifications" :key="notification.id"
+              @click="markAsRead(notification.id)" :class="notification.unread ? 'bg-[#F3F3FE]' : 'bg-white'"
+              class="px-4 py-3 flex items-start justify-between gap-3 cursor-pointer hover:bg-[#EDEDF9]/60 transition-colors duration-100">
               <div class="flex items-start gap-3 min-w-0">
-                <span
-                  :class="avatarColorClass(notification.initials)"
-                  class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium shrink-0 mt-0.5"
-                >
+                <span :class="avatarColorClass(notification.initials)"
+                  class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium shrink-0 mt-0.5">
                   {{ notification.initials || 'J' }}
                 </span>
 
@@ -98,11 +68,9 @@
                   <p class="text-sm text-[#191B23] m-0 leading-snug">
                     <span class="font-semibold">{{ notification.actor }}</span>
                     {{ ' ' + notification.action + ' ' }}
-                    <span
-                      v-if="notification.issueCode"
+                    <span v-if="notification.issueCode"
                       :class="notification.unread ? 'text-[#004AC6]' : 'text-[#737686]'"
-                      class="font-mono text-xs font-medium"
-                    >
+                      class="font-mono text-xs font-medium">
                       {{ notification.issueCode }}
                     </span>
                     <span v-if="notification.issueTitle"> {{ notification.issueTitle }}</span>
@@ -117,11 +85,7 @@
                 <span class="text-[11px] font-medium text-[#737686] tabular-nums">
                   {{ notification.timeAgo || 'Just now' }}
                 </span>
-                <span
-                  v-if="notification.unread"
-                  class="w-2 h-2 rounded-full bg-[#2563EB]"
-                  aria-label="Unread"
-                ></span>
+                <span v-if="notification.unread" class="w-2 h-2 rounded-full bg-[#2563EB]" aria-label="Unread"></span>
               </div>
             </div>
           </div>

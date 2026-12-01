@@ -1,9 +1,9 @@
 <template>
-  <div class="min-h-screen flex flex-row bg-[#F7F8FC] text-[#191B23]">
+  <div class="h-screen overflow-hidden flex flex-row bg-[#F7F8FC] text-[#191B23]">
     <SideBar />
 
-    <div class="flex-1 p-6">
-      <div class="container mx-auto flex flex-col gap-4">
+    <div class="flex-1 min-w-0 h-full overflow-y-auto p-6">
+      <div class="container mx-auto max-w-4xl flex flex-col gap-4">
         <!-- Standardized Compact Header -->
         <div class="flex justify-between items-center pb-3 border-b border-[#D5D8E4]">
           <div>
@@ -13,41 +13,32 @@
             </p>
           </div>
 
-          <button
-            type="button"
+          <button type="button"
             class="px-3 py-1.5 rounded border-0 bg-[#004AC6] text-white hover:bg-[#2563EB] transition-colors"
-            @click="showModal = true"
-          >
+            @click="showModal = true">
             +
           </button>
         </div>
 
         <!-- Empty State (i-comment out ang teams.value = dummyTeams sa onMounted para makita ito) -->
-        <div
-          v-if="!listOfTeams.length"
-          class="flex flex-col items-center justify-center py-12 px-4 bg-white border border-[#D5D8E4] rounded-xl text-center"
-        >
+        <div v-if="!listOfTeams.length"
+          class="flex flex-col items-center justify-center py-12 px-4 bg-white border border-[#D5D8E4] rounded-xl text-center">
           <div class="w-11 h-11 rounded-lg bg-[#DBE1FF] text-[#182D63] flex items-center justify-center mb-3">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
           </div>
           <p class="text-base font-semibold text-[#191B23] mb-1">No teams created yet</p>
           <p class="text-xs text-[#434655] max-w-xs mb-4">
-            Group engineers, designers, and product leads into squads so you can assign sprints and track ownership cleanly.
+            Group engineers, designers, and product leads into squads so you can assign sprints and track ownership
+            cleanly.
           </p>
           <div class="flex items-center gap-2">
-            <button
-              type="button"
-              @click="showModal = true"
-              class="inline-flex items-center gap-1 px-3 py-1.5 rounded border-0 bg-[#004AC6] text-white text-xs font-medium hover:bg-[#2563EB] transition-colors"
-            >
+            <button type="button" @click="showModal = true"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded border-0 bg-[#004AC6] text-white text-xs font-medium hover:bg-[#2563EB] transition-colors">
               <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
               <span>Create team</span>
             </button>
-            <button
-              type="button"
-              @click="copyInviteLink"
-              class="px-3 py-1.5 rounded bg-white text-[#191B23] border border-[#D5D8E4] text-xs font-medium hover:bg-[#F3F3FE] transition-colors"
-            >
+            <button type="button" @click="copyInviteLink"
+              class="px-3 py-1.5 rounded bg-white text-[#191B23] border border-[#D5D8E4] text-xs font-medium hover:bg-[#F3F3FE] transition-colors">
               Copy invite link
             </button>
           </div>
@@ -57,15 +48,10 @@
         <template v-if="listOfTeams.length > 0">
           <!-- Compact Squads Row -->
           <section aria-label="Squads" class="grid grid-cols-1 md:grid-cols-3 gap-3 items-stretch">
-            <article
-              v-for="team in listOfTeams"
-              :key="team.id"
-              role="button"
-              tabindex="0"
+            <article v-for="team in listOfTeams" :key="team.id" role="button" tabindex="0"
               @click="team.id && team.name && goToUserTeams(team.id, team.name)"
               @keydown.enter="team.id && team.name && goToUserTeams(team.id, team.name)"
-              class="h-full bg-white border border-[#D5D8E4] rounded-lg p-4 flex flex-col justify-between gap-1.5 cursor-pointer hover:border-[#004AC6] transition-colors duration-100"
-            >
+              class="h-full bg-white border border-[#D5D8E4] rounded-lg p-4 flex flex-col justify-between gap-1.5 cursor-pointer hover:border-[#004AC6] transition-colors duration-100">
               <header class="flex items-center justify-between gap-2">
                 <h6 class="text-[15px] leading-5 font-semibold text-[#191B23] m-0">{{ team.name }}</h6>
                 <span class="text-[11px] font-medium text-[#737686] tabular-nums">
@@ -77,10 +63,7 @@
           </section>
 
           <!-- Compact Member Directory -->
-          <section
-            aria-label="Team members"
-            class="bg-white border border-[#D5D8E4] rounded-lg overflow-hidden"
-          >
+          <section aria-label="Team members" class="bg-white border border-[#D5D8E4] rounded-lg overflow-hidden">
             <header class="px-4 py-3 border-b border-[#D5D8E4] flex items-center justify-between">
               <h2 class="text-sm font-semibold text-[#191B23] m-0">Members</h2>
               <span class="text-xs font-medium text-[#737686] tabular-nums">
@@ -89,16 +72,11 @@
             </header>
 
             <div class="divide-y divide-[#D5D8E4]">
-              <div
-                v-for="member in members"
-                :key="member.initials"
-                class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 hover:bg-[#F3F3FE] transition-colors duration-100"
-              >
+              <div v-for="member in members" :key="member.initials"
+                class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 hover:bg-[#F3F3FE] transition-colors duration-100">
                 <div class="flex items-center gap-3">
-                  <span
-                    :class="avatarColorClass(member.initials)"
-                    class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium shrink-0"
-                  >
+                  <span :class="avatarColorClass(member.initials)"
+                    class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium shrink-0">
                     {{ member.initials }}
                   </span>
                   <div>
@@ -116,8 +94,7 @@
                   </span>
                   <span
                     :class="member.status === 'Active' ? 'bg-[#DCFCE7] text-[#14532D]' : 'bg-[#FEF3C7] text-[#78350F]'"
-                    class="text-[11px] font-medium px-2 py-0.5 rounded-full leading-none"
-                  >
+                    class="text-[11px] font-medium px-2 py-0.5 rounded-full leading-none">
                     {{ member.status }}
                   </span>
                 </div>

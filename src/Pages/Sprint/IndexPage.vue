@@ -1,9 +1,9 @@
 <template>
-    <div class="min-h-screen flex flex-row bg-[#F7F8FC] text-[#191B23]">
+    <div class="h-screen overflow-hidden flex flex-row bg-[#F7F8FC] text-[#191B23]">
         <SideBar />
 
-        <div class="flex-1 p-6">
-            <div class="container mx-auto flex flex-col gap-4">
+        <div class="flex-1 min-w-0 h-full overflow-y-auto p-6">
+            <div class="container mx-auto max-w-4xl flex flex-col gap-4">
                 <!-- Standardized Compact Header -->
                 <div class="flex justify-between items-center pb-3 border-b border-[#D5D8E4]">
                     <div>
@@ -120,8 +120,7 @@
                             </div>
                         </div>
                     </section>
-                    <div 
-                        v-if="!listSprint.length"
+                    <div v-if="!listSprint.length"
                         class="flex flex-col items-center justify-center py-12 px-4 bg-white border border-[#D5D8E4] rounded-xl text-center">
                         <div
                             class="w-11 h-11 rounded-lg bg-[#FFDBCD] text-[#581E00] flex items-center justify-center mb-3">

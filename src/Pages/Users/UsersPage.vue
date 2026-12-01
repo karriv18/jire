@@ -1,17 +1,14 @@
 <template>
-  <div class="min-h-screen flex flex-row bg-[#F7F8FC] text-[#191B23]">
+  <div class="h-screen overflow-hidden flex flex-row bg-[#F7F8FC] text-[#191B23]">
     <SideBar />
 
-    <div class="flex-1 min-w-0 p-6">
-      <div class="container mx-auto flex flex-col gap-4">
+    <div class="flex-1 min-w-0 h-full overflow-y-auto p-6">
+      <div class="container mx-auto max-w-4xl flex flex-col gap-4">
         <div class="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-[#D5D8E4]">
           <div class="flex flex-col gap-0.5">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1 text-xs text-[#434655]">
-              <button
-                type="button"
-                @click="$router.push('/teams/index')"
-                class="bg-transparent border-0 p-0 text-[#434655] hover:text-[#191B23] transition-colors"
-              >
+              <button type="button" @click="$router.push('/teams/index')"
+                class="bg-transparent border-0 p-0 text-[#434655] hover:text-[#191B23] transition-colors">
                 Teams
               </button>
               <span aria-hidden="true">/</span>
@@ -22,62 +19,42 @@
               <h5 class="text-xl font-medium leading-tight text-[#191B23] m-0">
                 Users <span class="text-[#737686] font-normal">{{ teamName }}</span>
               </h5>
-              <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#DBE1FF] text-[#182D63] tabular-nums">
+              <span
+                class="font-mono text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#DBE1FF] text-[#182D63] tabular-nums">
                 {{ filteredUsers.length }} members
               </span>
             </div>
           </div>
 
-          <button
-            type="button"
+          <button type="button"
             class="px-3 py-1.5 rounded border-0 bg-[#004AC6] text-white hover:bg-[#2563EB] transition-colors"
-            @click="showModal = true"
-          >
+            @click="showModal = true">
             +
           </button>
         </div>
 
         <!-- Members Table Card -->
-        <section
-          aria-label="Squad members"
-          class="bg-white border border-[#D5D8E4] rounded-lg overflow-hidden"
-        >
+        <section aria-label="Squad members" class="bg-white border border-[#D5D8E4] rounded-lg overflow-hidden">
           <!-- Compact Toolbar -->
           <div class="px-4 py-3 border-b border-[#D5D8E4] flex flex-wrap items-center justify-between gap-3 bg-white">
             <div class="flex flex-wrap items-center gap-2">
               <div class="relative w-60">
                 <span
                   class="material-symbols-outlined text-[16px] text-[#737686] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                  aria-hidden="true"
-                >
+                  aria-hidden="true">
                   search
                 </span>
-                <input
-                  v-model="searchQuery"
-                  type="search"
-                  aria-label="Search members"
+                <input v-model="searchQuery" type="search" aria-label="Search members"
                   placeholder="Search name, email, role..."
-                  class="w-full pl-8 pr-3 py-1.5 rounded bg-[#F7F8FC] border border-[#D5D8E4] text-xs text-[#191B23] placeholder:text-[#737686] focus:outline-none focus:border-[#004AC6]"
-                />
+                  class="w-full pl-8 pr-3 py-1.5 rounded bg-[#F7F8FC] border border-[#D5D8E4] text-xs text-[#191B23] placeholder:text-[#737686] focus:outline-none focus:border-[#004AC6]" />
               </div>
 
-              <div
-                role="group"
-                aria-label="Filter by discipline"
-                class="inline-flex items-center p-0.5 rounded bg-[#F3F3FE] border border-[#D5D8E4] gap-0.5"
-              >
-                <button
-                  v-for="tab in disciplineTabs"
-                  :key="tab"
-                  type="button"
-                  @click="activeDiscipline = tab"
-                  :class="
-                    activeDiscipline === tab
-                      ? 'bg-white text-[#191B23] shadow-xs'
-                      : 'bg-transparent text-[#434655] hover:text-[#191B23]'
-                  "
-                  class="px-2.5 py-1 rounded border-0 text-[11px] font-medium transition-colors"
-                >
+              <div role="group" aria-label="Filter by discipline"
+                class="inline-flex items-center p-0.5 rounded bg-[#F3F3FE] border border-[#D5D8E4] gap-0.5">
+                <button v-for="tab in disciplineTabs" :key="tab" type="button" @click="activeDiscipline = tab" :class="activeDiscipline === tab
+                    ? 'bg-white text-[#191B23] shadow-xs'
+                    : 'bg-transparent text-[#434655] hover:text-[#191B23]'
+                  " class="px-2.5 py-1 rounded border-0 text-[11px] font-medium transition-colors">
                   {{ tab }}
                 </button>
               </div>
@@ -101,38 +78,38 @@
             <table class="w-full text-left border-collapse">
               <thead class="sticky top-0 z-10">
                 <tr class="border-b border-[#D5D8E4] bg-[#F3F3FE]">
-                  <th scope="col" class="w-12 px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider">#</th>
-                  <th scope="col" class="px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider">Name</th>
-                  <th scope="col" class="px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider">Email</th>
-                  <th scope="col" class="px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider">Team</th>
-                  <th scope="col" class="px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider">Position</th>
-                  <th scope="col" class="w-24 px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider text-right">Action</th>
+                  <th scope="col"
+                    class="w-12 px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider">#</th>
+                  <th scope="col" class="px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider">
+                    Name</th>
+                  <th scope="col" class="px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider">
+                    Email</th>
+                  <th scope="col" class="px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider">
+                    Team</th>
+                  <th scope="col" class="px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider">
+                    Position</th>
+                  <th scope="col"
+                    class="w-24 px-4 py-2.5 text-[11px] font-semibold text-[#434655] uppercase tracking-wider text-right">
+                    Action</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#D5D8E4]">
-                <tr
-                  v-for="(user, index) in filteredUsers"
-                  :key="user.id ?? index"
-                  class="hover:bg-[#F3F3FE]/70 transition-colors duration-100"
-                >
+                <tr v-for="(user, index) in filteredUsers" :key="user.id ?? index"
+                  class="hover:bg-[#F3F3FE]/70 transition-colors duration-100">
                   <td class="px-4 py-2.5 align-middle font-mono text-xs text-[#737686] tabular-nums">
                     {{ String(index + 1).padStart(2, '0') }}
                   </td>
                   <td class="px-4 py-2.5 align-middle">
                     <div class="flex items-center gap-2.5">
-                      <span
-                        :class="avatarColorClass(index)"
-                        class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium shrink-0"
-                      >
+                      <span :class="avatarColorClass(index)"
+                        class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium shrink-0">
                         {{ getInitials(user.name) }}
                       </span>
                       <div class="flex flex-col">
                         <div class="flex items-center gap-1.5">
                           <span class="text-sm font-medium text-[#191B23] leading-tight">{{ user.name }}</span>
-                          <span
-                            v-if="user.isLead"
-                            class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#DBE1FF] text-[#182D63] leading-none"
-                          >
+                          <span v-if="user.isLead"
+                            class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#DBE1FF] text-[#182D63] leading-none">
                             Lead
                           </span>
                         </div>
@@ -146,7 +123,8 @@
                     {{ user.email }}
                   </td>
                   <td class="px-4 py-2.5 align-middle">
-                    <span class="inline-flex items-center text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#EDEDF9] text-[#434655]">
+                    <span
+                      class="inline-flex items-center text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#EDEDF9] text-[#434655]">
                       {{ user.team?.name || 'Unassigned' }}
                     </span>
                   </td>
@@ -155,20 +133,12 @@
                   </td>
                   <td class="px-4 py-2.5 align-middle text-right">
                     <div class="inline-flex items-center justify-end gap-1">
-                      <button
-                        type="button"
-                        @click="showModalModify(user)"
-                        :aria-label="`Edit ${user.name}`"
-                        class="inline-flex items-center justify-center w-7 h-7 rounded border-0 bg-transparent text-[#434655] hover:bg-[#EDEDF9] hover:text-[#191B23] transition-colors"
-                      >
+                      <button type="button" @click="showModalModify(user)" :aria-label="`Edit ${user.name}`"
+                        class="inline-flex items-center justify-center w-7 h-7 rounded border-0 bg-transparent text-[#434655] hover:bg-[#EDEDF9] hover:text-[#191B23] transition-colors">
                         <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
                       </button>
-                      <button
-                        type="button"
-                        @click="removeUser(user.id)"
-                        :aria-label="`Remove ${user.name}`"
-                        class="inline-flex items-center justify-center w-7 h-7 rounded border-0 bg-transparent text-[#434655] hover:bg-[#FFDAD6] hover:text-[#93000A] transition-colors"
-                      >
+                      <button type="button" @click="removeUser(user.id)" :aria-label="`Remove ${user.name}`"
+                        class="inline-flex items-center justify-center w-7 h-7 rounded border-0 bg-transparent text-[#434655] hover:bg-[#FFDAD6] hover:text-[#93000A] transition-colors">
                         <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
                       </button>
                     </div>
@@ -184,18 +154,12 @@
               Active squad · All {{ filteredUsers.length }} seats assigned
             </span>
             <div class="inline-flex items-center gap-1">
-              <button
-                type="button"
-                disabled
-                class="px-2.5 py-1 rounded border border-[#D5D8E4] bg-[#EDEDF9] text-[#737686] text-[11px] font-medium cursor-not-allowed"
-              >
+              <button type="button" disabled
+                class="px-2.5 py-1 rounded border border-[#D5D8E4] bg-[#EDEDF9] text-[#737686] text-[11px] font-medium cursor-not-allowed">
                 Previous
               </button>
-              <button
-                type="button"
-                disabled
-                class="px-2.5 py-1 rounded border border-[#D5D8E4] bg-[#EDEDF9] text-[#737686] text-[11px] font-medium cursor-not-allowed"
-              >
+              <button type="button" disabled
+                class="px-2.5 py-1 rounded border border-[#D5D8E4] bg-[#EDEDF9] text-[#737686] text-[11px] font-medium cursor-not-allowed">
                 Next
               </button>
             </div>

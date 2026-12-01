@@ -9,8 +9,9 @@ import Projects from "@/Pages/Projects/IndexPage.vue";
 import Sprint from "@/Pages/Sprint/IndexPage.vue";
 import Teams from "@/Pages/Teams/IndexPage.vue";
 import Inbox from "@/Pages/Inbox/IndexPage.vue";
-import Settings from "@/Pages/Inbox/IndexPage.vue";
+import Settings from "@/Pages/Settings/IndexPage.vue";
 import Users from "@/Pages/Users/UsersPage.vue";
+import Profile from "@/Pages/Profile/ProfilePage.vue"
 
 const routes = [
     { path: '/', component: Login },
@@ -25,7 +26,8 @@ const routes = [
     { path: '/teams/index', component: Teams },
     { path: '/inbox/index', component: Inbox },
     { path: '/settings/index', component: Settings },
-    { path: '/users/index/:team_id/:team_name?', component: Users }
+    { path: '/users/index/:team_id/:team_name?', component: Users },
+    { path: '/profile/index', component: Profile }
 ]
 
 const router = createRouter({

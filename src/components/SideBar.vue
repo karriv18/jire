@@ -1,5 +1,6 @@
 <template>
-  <aside class="w-60 shrink-0 min-h-screen bg-[#181B22] text-[#F0F2F8] border-r border-[#2A2E3B] flex flex-col justify-between p-4 sticky top-0">
+  <!-- <aside class="w-60 shrink-0 min-h-screen bg-[#181B22] text-[#F0F2F8] border-r border-[#2A2E3B] flex flex-col justify-between p-4 sticky top-0"> -->
+ <aside class="w-60 shrink-0 h-screen overflow-y-auto bg-[#181B22] text-[#F0F2F8] border-r border-[#2A2E3B] flex flex-col justify-between p-4">
     <div class="flex flex-col gap-6">
       <button @click="goToDashboard" type="button"
         class="flex items-center gap-2 px-2.5 py-1.5 rounded bg-transparent border-0 hover:bg-[#242834] transition-colors duration-100 text-left">
@@ -67,7 +68,7 @@
             <span class="material-symbols-outlined text-[15px] text-[#9498A8]" aria-hidden="true">settings</span>
             <span class="text-sm">Settings</span>
           </li>
-          <li role="menuitem"
+          <li role="menuitem" @click="goToProfile"
             class="px-3 py-2 hover:bg-[#2A3040] cursor-pointer flex items-center gap-2 text-[#F0F2F8]">
             <span class="material-symbols-outlined text-[15px] text-[#9498A8]" aria-hidden="true">person</span>
             <span class="text-sm">Profile</span>
@@ -157,6 +158,10 @@ const goToSettings = () => {
   router.push('/settings/index');
 }
 
+
+const goToProfile = () => {
+  router.push('/profile/index');
+}
 /* const fetchNotification = async () => {
   let employeeId = authStore.getId();
 
