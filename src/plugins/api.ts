@@ -1,17 +1,27 @@
-import axios, { AxiosError, AxiosRequestConfig, InternalAxiosRequestConfig } from "axios";
+import axios from "axios";
 import { useAuthStore } from "@/stores/auth";
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL,
+    baseURL: process.env.VUE_APP_API_URL,
     withCredentials: true,
-})
+    headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+    },
+});
 
-api.interceptors.request.use((request: InternalAxiosRequestConfig): InternalAxiosRequestConfig | Promise<InternalAxiosRequestConfig> => {
+api.interceptors.request.use((request) => {
     const authStore = useAuthStore();
-    request.headers.Authorization = authStore.accessToken;
+
+    const isRefreshRequest = request.url?.includes(
+        '/auth/refresh'
+    )
+
+    if (!isRefreshRequest && authStore.accessToken) {
+        request.headers.Authorization = `Bearer ${authStore.accessToken}`;
+    }
+
     return request;
-}, (error) => {
-    return Promise.reject(error);
 })
 
 export default api;

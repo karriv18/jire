@@ -71,10 +71,15 @@
                             Password is required!
                         </span>
                     </div>
-
+                    <div v-if="loginError" class="rounded border border-[#FECACA] bg-[#FEF2F2] px-3 py-2">
+                        <p class="text-xs text-[#BA1A1A] m-0">
+                            {{ loginError }}
+                        </p>
+                    </div>
                     <!-- Remember me & Forgot password -->
                     <div class="flex items-center justify-between gap-2 px-0.5 py-1.5">
-                        <label for="remember-me" class="flex justify-center items-center gap-2.5 cursor-pointer select-none">
+                        <label for="remember-me"
+                            class="flex justify-center items-center gap-2.5 cursor-pointer select-none">
                             <input id="remember-me" type="checkbox"
                                 class="w-3.5 h-3.5 rounded border-[#D5D8E4] text-[#004AC6] focus:ring-[#004AC6] m-0" />
                             <span class="text-xs text-[#434655] leading-none pl-0.5">Remember me</span>
@@ -99,7 +104,7 @@
                 </div> -->
 
                 <!-- OAuth Buttons -->
-               <!--  <div class="grid grid-cols-2 gap-2">
+                <!--  <div class="grid grid-cols-2 gap-2">
                     <button type="button" @click="router.push('/dashboard')"
                         class="inline-flex items-center justify-center px-3 py-2 rounded bg-white text-[#191B23] border border-[#D5D8E4] text-xs font-medium hover:bg-[#F3F3FE] transition-colors">
                         Google
@@ -127,14 +132,19 @@ import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 import { required, email as emailValidator } from '@vuelidate/validators';
-// import api from '@/plugins/api';
-// import { useAuthStore } from '@/stores/auth';
+import api from '@/plugins/api';
+import { useAuthStore } from '@/stores/auth';
+import axios from 'axios';
+
 
 const email = ref('');
 const password = ref('');
 const showPassword = ref(false);
+const isLoading = ref(false);
+const loginError = ref('');
+
 const router = useRouter();
-// const authStore = useAuthStore();
+const authStore = useAuthStore();
 
 const rules = computed(() => ({
     email: { required, email: emailValidator },
@@ -150,26 +160,37 @@ const submitForm = async () => {
         return;
     }
 
-    // Direct navigation to dashboard habang wala pang live backend
-    router.push('/dashboard');
+    isLoading.value = true;
+    loginError.value = '';
 
-    /* try {
-      const { data } = await api.post('/authentication/login', {
-        email: email.value,
-        password: password.value,
-      });
-  
-      authStore.setUser(data.data.user);
-      authStore.setAccessToken(data.data.accessToken);
-      authStore.setId(data.data.user.id);
-  
-      api.defaults.headers.common['Authorization'] = `Bearer ${data.data.accessToken}`;
-  
-      router.push('/dashboard');
-      return;
-    } catch (e) {
-      console.log(e);
-    } */
+    // Direct navigation to dashboard habang wala pang live backend
+    // router.push('/dashboard');
+
+    try {
+        const { data } = await api.post('/auth/login', {
+            email: email.value,
+            password: password.value,
+        });
+
+        authStore.setUser(data.data.user);
+        authStore.setAccessToken(data.data.accessToken);
+        authStore.setId(data.data.user.id);
+
+        // api.defaults.headers.common['Authorization'] = `Bearer ${data.data.accessToken}`;
+
+        router.push('/dashboard');
+        // return;
+    } catch (error: unknown) {
+        if (axios.isAxiosError(error)) {
+            loginError.value =
+                error.response?.data?.message || 'Invalid email or password.';
+        } else {
+            loginError.value = 'Something went wrong. Please try again.';
+        }
+        console.error(error);
+    } finally {
+        isLoading.value = false;
+    }
 };
 
 const goToSignUp = () => {

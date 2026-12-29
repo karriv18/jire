@@ -5,14 +5,25 @@ import router from '@/router';
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import "bootstrap-icons/font/bootstrap-icons.css";
-import './plugins/api';
 import './assets/css/main.css'
-const cors = require('cors');
+import { useAuthStore } from './stores/auth';
+
 const pinia = createPinia();
 
 const app = createApp(App);
 
-app.use(cors);
 app.use(pinia)
-app.use(router)
-app.mount('#app')
+
+const authStore = useAuthStore(pinia);
+
+async function bootstrap() {
+    await authStore.initializeAuth();
+
+    app.use(router);
+
+    await router.isReady();
+
+    app.mount('#app')
+}
+
+bootstrap()

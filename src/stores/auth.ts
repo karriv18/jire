@@ -10,78 +10,70 @@ interface User {
 
 export const useAuthStore = defineStore('auth', () => {
     const user = ref<User | null>(null);
-    const id = ref<Number | null>(null);
+    const id = ref<number | null>(null);
 
     const accessToken = ref<string | null>(null);
     const isAuthenticated = ref(false);
-    const refToken = ref<string | null>(null);
 
-    let pendingRequest: Array<any> = [];
-    let isRefresh: Boolean = false;
+    let initializationPromise: Promise<boolean> | null = null;
+    const isInitializing = ref(true);
 
     const setUser = (userData: User | null) => {
         user.value = userData;
     }
 
-    const setAccessToken = (authToken: string | null) => {
-        if (!authToken) {
-            return;
-        }
-        accessToken.value = authToken;
-        isAuthenticated.value = !!authToken;
-    }
 
-    const setRefreshToken = (token: string) => { 
-        refToken.value = token; 
-        isAuthenticated.value = !!token;
-    }
-
-    const refreshToken = async () => {
-        if (isRefresh) {
-            return new Promise(resolve => {
-                pendingRequest.push(resolve);
-            })
-        }
-
-        isRefresh = true;
-
-        try {
-            const response = await api.post('/authentication/refresh-token'); 
-            setRefreshToken(response.data.accessToken);
-            isRefresh = false; 
-            pendingRequest.forEach(resolve => resolve());
-            pendingRequest = [];
-
-            return response.data.accessToken;
-        }
-        catch (error) {
-            isRefresh = true;
-            pendingRequest.forEach(resolve => resolve(Promise.reject(error)));
-            pendingRequest = [];
-
-            logout(); 
-            throw error;
-        }
-    }
-
-    const setId = (Id: Number | null) => {
-        if (!Id) {
-            return;
-        }
-        id.value = Id;
-    }
-
-    const getRefreshToken = () => { 
-        refreshToken();
-        return refToken.value;
-    }
-
-    const logout = () => {
+    const clearAuth = () => {
         user.value = null;
+        id.value = null;
         accessToken.value = null;
         isAuthenticated.value = false;
-        setAccessToken(null);
-        return;
+    }
+
+    const initializeAuth = async (): Promise<boolean> => {
+        if (initializationPromise) {
+            return initializationPromise;
+        }
+
+        initializationPromise = (async () => {
+            isInitializing.value = true;
+
+            try {
+                const response = await api.post('/auth/refresh');
+
+                const responseData = response.data.data ?? response.data;
+
+                setAccessToken(responseData.accessToken);
+                setUser(responseData.user);
+                setId(responseData.user.id);
+
+                return true;
+            }
+            catch (error) {
+                clearAuth();
+                return false;
+            } finally {
+                isInitializing.value = false;
+                initializationPromise = null
+            }
+        })();
+
+        return initializationPromise;
+    }
+
+    const setAccessToken = (authToken: string | null) => {
+        accessToken.value = authToken;
+        isAuthenticated.value = !!authToken;
+    };
+
+
+    const setId = (userId: number | null) => {
+        id.value = userId;
+    };
+
+
+    const logout = () => {
+        clearAuth();
     }
 
     const getAccessToken = () => {
@@ -95,5 +87,5 @@ export const useAuthStore = defineStore('auth', () => {
     const getId = () => {
         return id.value;
     }
-    return { user, accessToken, isAuthenticated, setUser, setAccessToken, setRefreshToken, setId, logout, getAccessToken, getRefreshToken, getUser, getId };
+    return { user, accessToken, isAuthenticated, initializeAuth, setUser, setAccessToken, setId, logout, getAccessToken, getUser, getId };
 });
