@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { ref } from 'vue';
 import api from "@/plugins/api";
+import axios from 'axios';
 
 interface User {
     id: number;
@@ -49,9 +50,29 @@ export const useAuthStore = defineStore('auth', () => {
 
                 return true;
             }
-            catch (error) {
+            catch (error: any) {
                 clearAuth();
+
+
+                if (axios.isAxiosError(error)) {
+                    const status = error.response?.status;
+
+                    if (status === 422 || status === 401) {
+                        return false;
+                    }
+
+                    console.error("Authencation initialization failed:", error);
+                } else {
+                    console.error("Unexpected authentication error:", error)
+                }
+
                 return false;
+                // if (error.resposne?.status === 422 || error.response?.status === 401) {
+                //     return false;
+                // }
+
+                // console.error('Authentication initialize failed:', error);
+                // return false;
             } finally {
                 isInitializing.value = false;
                 initializationPromise = null
@@ -72,8 +93,12 @@ export const useAuthStore = defineStore('auth', () => {
     };
 
 
-    const logout = () => {
-        clearAuth();
+    const logout = async () => {
+        try {
+            await api.post('/auth/logout')
+        } finally {
+            clearAuth();
+        }
     }
 
     const getAccessToken = () => {

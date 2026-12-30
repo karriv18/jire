@@ -172,9 +172,11 @@ const submitForm = async () => {
             password: password.value,
         });
 
-        authStore.setUser(data.data.user);
-        authStore.setAccessToken(data.data.accessToken);
-        authStore.setId(data.data.user.id);
+        const response = data.data ?? data;
+
+        authStore.setUser(response.user);
+        authStore.setAccessToken(response.accessToken);
+        authStore.setId(response.user.id);
 
         // api.defaults.headers.common['Authorization'] = `Bearer ${data.data.accessToken}`;
 
