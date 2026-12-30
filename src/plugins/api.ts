@@ -2,7 +2,7 @@ import axios, { AxiosError, AxiosRequestConfig, InternalAxiosRequestConfig } fro
 import { useAuthStore } from "@/stores/auth";
 
 const api = axios.create({
-    baseURL: import.meta.env.VUE_APP_API_URL,
+    baseURL: '',//import.meta.env.VUE_APP_API_URL,
     withCredentials: true,
 })
 
